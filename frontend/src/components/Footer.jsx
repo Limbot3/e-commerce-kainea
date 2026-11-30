@@ -37,7 +37,7 @@ export default function Footer() {
 
       <div className="footer-main">
         <div className="footer-brand-col">
-          <img src="/assets/images/stecu.png" alt="KAINÈA" className="footer-logo" />
+          <div className="footer-wordmark">KAINÈA</div>
           <p className="footer-brand-text justify-copy">{t.footer.brandText}</p>
         </div>
 

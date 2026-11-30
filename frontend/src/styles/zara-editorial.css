@@ -1,9 +1,58 @@
 /* ==========================================================================
-   KAINÈA — Modern Zara Editorial Motion, Transparent Header, Loader & X Icon
+   KAINÈA — Modern Zara Editorial Motion, Parisian Wordmark, Left X-Menu & Loader
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Transparent-to-White Editorial Header & Full-Bleed 100vh Hero
+   1. Luxury Parisian Typographic Wordmarks (Replaces Image Logo)
+   -------------------------------------------------------------------------- */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-shrink: 0;
+}
+
+.logo-wordmark {
+  display: inline-block;
+  font-family: 'Parisian', Georgia, serif;
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 400;
+  letter-spacing: 5px;
+  line-height: 1;
+  color: #000000;
+  text-transform: uppercase;
+  transition: color 0.4s ease, opacity 0.3s ease;
+}
+
+.logo:hover .logo-wordmark {
+  opacity: 0.82;
+}
+
+.footer-wordmark {
+  font-family: 'Parisian', Georgia, serif;
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 5px;
+  line-height: 1;
+  color: #000000;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.sidebar-wordmark {
+  display: block;
+  font-family: 'Parisian', Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  line-height: 1.1;
+  color: #000000;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Single-Row Transparent-to-White Editorial Header & Full-Bleed 100vh Hero
    -------------------------------------------------------------------------- */
 header.site-header {
   width: 100%;
@@ -14,13 +63,22 @@ header.site-header {
     backdrop-filter 0.45s ease;
 }
 
+header.site-header .top-bar {
+  padding: 20px 48px;
+  background: transparent;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  transition:
+    border-color 0.4s ease,
+    padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 header.site-header.is-solid {
   position: sticky;
   top: 0;
   background-color: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
 }
 
 header.site-header.is-home {
@@ -33,13 +91,17 @@ header.site-header.is-home {
 header.site-header.is-home.is-transparent {
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.5) 0%,
-    rgba(0, 0, 0, 0.22) 62%,
+    rgba(0, 0, 0, 0.48) 0%,
+    rgba(0, 0, 0, 0.16) 72%,
     rgba(0, 0, 0, 0) 100%
   );
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+}
+
+header.site-header.is-home.is-transparent .top-bar {
+  border-bottom-color: transparent;
 }
 
 header.site-header.is-home.is-scrolled {
@@ -49,50 +111,23 @@ header.site-header.is-home.is-scrolled {
   box-shadow: 0 2px 18px rgba(0, 0, 0, 0.06);
 }
 
-header.site-header .top-bar,
-header.site-header nav.main-nav {
-  background: transparent;
-  transition:
-    border-color 0.4s ease,
-    padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+header.site-header.is-home.is-scrolled .top-bar {
+  padding-top: 15px;
+  padding-bottom: 15px;
 }
 
-header.site-header .logo img {
-  transition:
-    filter 0.4s ease,
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    height 0.35s ease;
-}
-
-/* Transparent Hero State: Crisp White Logo, Links, Search & Text */
-header.site-header.is-transparent .top-bar {
-  border-bottom-color: rgba(255, 255, 255, 0.16);
-}
-
-header.site-header.is-transparent .logo img {
-  filter: brightness(0) invert(1);
-}
-
-header.site-header.is-transparent .search-box {
-  color: #ffffff;
-  border-bottom-color: rgba(255, 255, 255, 0.52);
-}
-
-header.site-header.is-transparent .search-box::placeholder {
-  color: rgba(255, 255, 255, 0.76);
-}
-
-header.site-header.is-transparent .search-box:focus {
-  border-bottom-color: #ffffff;
-}
-
+/* Transparent Hero State: Pure White Wordmark, Menu Lines, Search & Actions */
+header.site-header.is-transparent .logo-wordmark,
+header.site-header.is-transparent .zara-menu-btn,
 header.site-header.is-transparent .action-link,
-header.site-header.is-transparent .action-btn {
+header.site-header.is-transparent .action-btn,
+header.site-header.is-transparent .lang-single-btn {
   color: #ffffff;
 }
 
 header.site-header.is-transparent .action-link:hover,
-header.site-header.is-transparent .action-btn:hover {
+header.site-header.is-transparent .action-btn:hover,
+header.site-header.is-transparent .lang-single-btn:hover {
   color: rgba(255, 255, 255, 0.72);
 }
 
@@ -100,13 +135,16 @@ header.site-header.is-transparent .action-muted {
   color: rgba(255, 255, 255, 0.78);
 }
 
-header.site-header.is-transparent .nav-links li a {
-  color: rgba(255, 255, 255, 0.82);
+header.site-header.is-transparent .search-box {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.55);
 }
 
-header.site-header.is-transparent .nav-links li a:hover,
-header.site-header.is-transparent .nav-links li a.active {
-  color: #ffffff;
+header.site-header.is-transparent .search-box::placeholder {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+header.site-header.is-transparent .search-box:focus {
   border-bottom-color: #ffffff;
 }
 
@@ -128,13 +166,13 @@ header.site-header.is-transparent .nav-links li a.active {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.42) 100%);
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.42) 100%);
   pointer-events: none;
   z-index: 1;
 }
 
 .hero.hero-fullbleed .hero-content {
-  padding-top: 84px;
+  padding-top: 48px;
   animation: zaraEditorialFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -159,57 +197,221 @@ header.site-header.is-transparent .nav-links li a.active {
 }
 
 /* --------------------------------------------------------------------------
-   2. Minimalist Boxless Language Switcher (`ID / EN`)
+   3. Single-Label Minimalist Language Switcher (`ID` <-> `EN`, No Box)
    -------------------------------------------------------------------------- */
-.lang-text-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+.lang-single-btn {
   background: none;
   border: none;
-  padding: 0;
-}
-
-.lang-text-btn {
-  background: none;
-  border: none;
-  padding: 0 0 2px;
-  font-size: 12px;
-  font-weight: 300;
-  letter-spacing: 1.4px;
+  border-bottom: 1px solid transparent;
+  padding: 0 0 1px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
   color: #000000;
-  opacity: 0.42;
-  border-bottom: 1px solid transparent;
   cursor: pointer;
   transition:
-    opacity 0.28s ease,
-    color 0.28s ease,
-    border-color 0.28s ease;
+    opacity 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
 
-.lang-text-btn:hover {
-  opacity: 0.82;
-}
-
-.lang-text-btn.active {
-  opacity: 1;
-  font-weight: 500;
+.lang-single-btn:hover {
   border-bottom-color: currentColor;
+  opacity: 0.78;
 }
 
-.lang-text-sep {
-  font-size: 11px;
-  font-weight: 300;
+/* --------------------------------------------------------------------------
+   4. Zara Left Menu Trigger (Morphing Hairlines -> X) & Left Slide-Over Drawer
+   -------------------------------------------------------------------------- */
+.zara-menu-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 4px;
+  cursor: pointer;
   color: #000000;
-  opacity: 0.32;
-  user-select: none;
-  transition: color 0.28s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.35s ease, opacity 0.25s ease;
 }
 
-header.site-header.is-transparent .lang-text-btn,
-header.site-header.is-transparent .lang-text-sep {
-  color: #ffffff;
+.zara-menu-btn:hover {
+  opacity: 0.72;
+}
+
+.zara-menu-bars {
+  position: relative;
+  width: 24px;
+  height: 14px;
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zara-menu-btn.is-open:hover .zara-menu-bars {
+  transform: rotate(90deg);
+}
+
+.zara-menu-bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform-origin: center;
+  transition:
+    top 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.28s ease;
+}
+
+.zara-menu-bar-1 {
+  top: 2px;
+}
+
+.zara-menu-bar-2 {
+  top: 7px;
+  width: 72%;
+}
+
+.zara-menu-bar-3 {
+  top: 12px;
+}
+
+.zara-menu-btn:hover .zara-menu-bar-2 {
+  width: 100%;
+}
+
+.zara-menu-btn.is-open .zara-menu-bar-1 {
+  top: 7px;
+  transform: rotate(45deg);
+}
+
+.zara-menu-btn.is-open .zara-menu-bar-2 {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.zara-menu-btn.is-open .zara-menu-bar-3 {
+  top: 7px;
+  transform: rotate(-45deg);
+}
+
+/* Left Slide-Over Navigation Backdrop & Drawer */
+.zara-left-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 2450;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.zara-left-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.zara-left-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(390px, 88vw);
+  height: 100vh;
+  height: 100dvh;
+  background: #ffffff;
+  color: #000000;
+  z-index: 2550;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 6px 0 36px rgba(0, 0, 0, 0.12);
+}
+
+.zara-left-drawer.active {
+  transform: translateX(0);
+}
+
+.zara-left-drawer-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 36px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.zara-left-drawer-wordmark {
+  font-family: 'Parisian', Georgia, serif;
+  font-size: 30px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #000000;
+  line-height: 1;
+}
+
+.zara-left-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 38px 36px;
+}
+
+.zara-left-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.zara-left-nav-divider {
+  height: 1px;
+  background: #ececec;
+  margin: 8px 0;
+}
+
+.zara-left-nav-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #333333;
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.3s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease;
+}
+
+.zara-left-nav-link:hover,
+.zara-left-nav-link.active {
+  color: #000000;
+  border-bottom-color: #000000;
+  transform: translateX(6px);
+}
+
+.zara-left-nav-index {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #999999;
+}
+
+.zara-left-drawer-foot {
+  padding: 20px 36px 26px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #888888;
 }
 
 /* Clear Search `X` inside Search Container */
@@ -224,14 +426,13 @@ header.site-header.is-transparent .lang-text-sep {
   padding-right: 26px;
 }
 
-/* Hide native webkit search cancel icon so our Zara X handles it cleanly */
 .search-box::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
 }
 
 /* --------------------------------------------------------------------------
-   3. Zara Signature Architectural `X` Close Button & 90° Spin Animation
+   5. Zara Signature Architectural `X` Close Button & 90° Spin Animation
    -------------------------------------------------------------------------- */
 .zara-x-btn {
   background: transparent;
@@ -336,7 +537,7 @@ header.site-header.is-transparent .lang-text-sep {
 }
 
 /* --------------------------------------------------------------------------
-   4. Zara Editorial Splash Veil, Hairline Progress & Skeletons
+   6. Zara Editorial Splash Veil, Hairline Progress & Skeletons
    -------------------------------------------------------------------------- */
 .zara-splash-veil {
   position: fixed;
@@ -365,8 +566,9 @@ header.site-header.is-transparent .lang-text-sep {
 }
 
 .zara-splash-wordmark {
-  font-size: clamp(22px, 3.5vw, 32px);
-  font-weight: 300;
+  font-family: 'Parisian', Georgia, serif;
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: 400;
   letter-spacing: 10px;
   padding-left: 10px;
   color: #000000;
@@ -400,7 +602,6 @@ header.site-header.is-transparent .lang-text-sep {
   }
 }
 
-/* Top Route Hairline Progress */
 .zara-top-progress {
   position: fixed;
   top: 0;
@@ -438,7 +639,6 @@ header.site-header.is-transparent .lang-text-sep {
   }
 }
 
-/* Inline Zara Section Loader */
 .zara-inline-loader {
   display: flex;
   flex-direction: column;
@@ -449,14 +649,13 @@ header.site-header.is-transparent .lang-text-sep {
 }
 
 .zara-inline-loader-text {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 3px;
   text-transform: uppercase;
   color: #555555;
 }
 
-/* Product Grid Skeleton Shimmer */
 .zara-skeleton-card {
   display: flex;
   flex-direction: column;
@@ -495,7 +694,33 @@ header.site-header.is-transparent .lang-text-sep {
   }
 }
 
+@media (max-width: 960px) {
+  header.site-header .top-bar {
+    padding: 14px 20px;
+  }
+  .header-left {
+    gap: 14px;
+  }
+}
+
 @media (max-width: 640px) {
+  header.site-header .top-bar {
+    padding: 12px 16px;
+  }
+  .logo-wordmark {
+    font-size: 24px;
+    letter-spacing: 3.5px;
+  }
+  .zara-left-drawer-head,
+  .zara-left-nav,
+  .zara-left-drawer-foot {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .zara-left-nav-link {
+    font-size: 19px;
+    letter-spacing: 2.2px;
+  }
   .zara-x-btn.close-modal-pos {
     top: 10px;
     right: 10px;
@@ -504,6 +729,6 @@ header.site-header.is-transparent .lang-text-sep {
     min-height: 500px;
   }
   .hero.hero-fullbleed .hero-content {
-    padding-top: 112px;
+    padding-top: 72px;
   }
 }

@@ -232,32 +232,21 @@ export default function AdminPage() {
         <div className="sidebar-brand">
           <div>
             <Link to="/">
-              <img src="/assets/images/stecu.png" alt="KAINÈA Logo" />
+              <span className="sidebar-wordmark">KAINÈA</span>
             </Link>
             <span className="admin-role-badge" style={{ display: 'block' }}>
               {t.admin.roleBadge}
             </span>
           </div>
           <div style={{ marginTop: 10 }}>
-            <div className="lang-text-switch" role="group" aria-label="Language Switcher">
-              <button
-                type="button"
-                className={`lang-text-btn ${lang === 'id' ? 'active' : ''}`}
-                onClick={() => setLang('id')}
-              >
-                ID
-              </button>
-              <span className="lang-text-sep" aria-hidden="true">
-                /
-              </span>
-              <button
-                type="button"
-                className={`lang-text-btn ${lang === 'en' ? 'active' : ''}`}
-                onClick={() => setLang('en')}
-              >
-                EN
-              </button>
-            </div>
+            <button
+              type="button"
+              className="lang-single-btn"
+              onClick={() => setLang(lang === 'id' ? 'en' : 'id')}
+              title={lang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'}
+            >
+              {lang.toUpperCase()}
+            </button>
           </div>
         </div>
 

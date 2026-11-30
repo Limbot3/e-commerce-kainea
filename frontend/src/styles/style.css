@@ -19,11 +19,27 @@
   --transition: 0.3s ease;
 }
 
+@font-face {
+  font-family: 'Parisian';
+  src: url('/assets/font/PARISIAN.otf') format('opentype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Parisian', Georgia, serif;
+}
+
+button,
+input,
+select,
+textarea,
+code {
+  font-family: 'Parisian', Georgia, serif;
 }
 
 html {
@@ -43,7 +59,7 @@ body {
 
 #catalog,
 #heritage {
-  scroll-margin-top: 130px;
+  scroll-margin-top: 92px;
 }
 
 a {
@@ -607,9 +623,10 @@ nav.main-nav {
 }
 
 .product-sku {
-  font-size: 10px;
+  font-size: 11px;
   color: #bbb;
-  font-family: monospace;
+  font-family: 'Parisian', Georgia, serif;
+  letter-spacing: 0.8px;
   margin-top: 4px;
   display: block;
 }
@@ -1282,7 +1299,7 @@ nav.main-nav {
 .retention-eyebrow span {
   color: #000;
   font-weight: 600;
-  font-family: monospace;
+  font-family: 'Parisian', Georgia, serif;
   font-size: 12px;
 }
 
