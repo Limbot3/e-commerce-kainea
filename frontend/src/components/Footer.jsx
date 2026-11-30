@@ -17,72 +17,49 @@ export default function Footer() {
 
   return (
     <footer id="siteFooter">
-      {/* Sculpted Biconcave Curved Brown Gradient Divider (Non-Rectangular) */}
+      {/* Natural Soft-Feathered Biconcave Muted-Brown Gradient Divider */}
       <section className="footer-newsletter newsletter-concave-brown">
         <svg
           className="newsletter-biconcave-svg"
-          viewBox="0 0 1440 240"
+          viewBox="0 0 1440 320"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="kaineaBrownOuter" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#c99b72" stopOpacity="0.85" />
-              <stop offset="22%" stopColor="#7c4c2b" stopOpacity="0.95" />
-              <stop offset="50%" stopColor="#26150b" stopOpacity="1" />
-              <stop offset="78%" stopColor="#7c4c2b" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#c99b72" stopOpacity="0.85" />
+            <linearGradient id="kaineaMutedHalo" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#8f7766" stopOpacity="0.34" />
+              <stop offset="50%" stopColor="#705949" stopOpacity="0.46" />
+              <stop offset="100%" stopColor="#967e6d" stopOpacity="0.34" />
             </linearGradient>
 
-            <linearGradient id="kaineaBrownCore" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#5a351d" />
-              <stop offset="24%" stopColor="#24140b" />
-              <stop offset="50%" stopColor="#140b06" />
-              <stop offset="76%" stopColor="#24140b" />
-              <stop offset="100%" stopColor="#5a351d" />
+            <linearGradient id="kaineaMutedBody" x1="0%" y1="15%" x2="100%" y2="85%">
+              <stop offset="0%" stopColor="#5d493c" stopOpacity="0.82" />
+              <stop offset="36%" stopColor="#4c3b30" stopOpacity="0.88" />
+              <stop offset="70%" stopColor="#6b5546" stopOpacity="0.80" />
+              <stop offset="100%" stopColor="#594639" stopOpacity="0.82" />
             </linearGradient>
 
-            <linearGradient id="kaineaRimGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#f5dfc6" stopOpacity="0.35" />
-              <stop offset="50%" stopColor="#fff7ed" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#f5dfc6" stopOpacity="0.35" />
-            </linearGradient>
-
-            <filter id="kaineaSoftFeather" x="-8%" y="-20%" width="116%" height="140%">
-              <feGaussianBlur stdDeviation="11" />
+            <filter id="kaineaMistOuter" x="-15%" y="-35%" width="130%" height="170%">
+              <feGaussianBlur stdDeviation="24" />
             </filter>
 
-            <filter id="kaineaCoreSoft" x="-5%" y="-12%" width="110%" height="124%">
-              <feGaussianBlur stdDeviation="3.5" />
+            <filter id="kaineaMistInner" x="-12%" y="-30%" width="124%" height="160%">
+              <feGaussianBlur stdDeviation="16" />
             </filter>
           </defs>
 
-          {/* Soft Feathered Bronze-Caramel Outer Biconcave Aura */}
+          {/* Diffused Outer Taupe-Brown Mist (No Hard Edge) */}
           <path
-            d="M -60,20 C 430,80 1010,80 1500,20 L 1500,220 C 1010,160 430,160 -60,220 Z"
-            fill="url(#kaineaBrownOuter)"
-            filter="url(#kaineaSoftFeather)"
+            d="M -90,48 C 430,104 1010,104 1530,48 L 1530,272 C 1010,216 430,216 -90,272 Z"
+            fill="url(#kaineaMutedHalo)"
+            filter="url(#kaineaMistOuter)"
           />
 
-          {/* Rich Espresso-Chocolate Biconcave Sculpted Body */}
+          {/* Muted Warm Cocoa-Taupe Biconcave Gradient Body (Zero Stroke Lines) */}
           <path
-            d="M -60,28 C 430,84 1010,84 1500,28 L 1500,212 C 1010,156 430,156 -60,212 Z"
-            fill="url(#kaineaBrownCore)"
-            filter="url(#kaineaCoreSoft)"
-          />
-
-          {/* Subtle Luminous Champagne-Ivory Curved Rim Highlights */}
-          <path
-            d="M 0,30 C 430,85 1010,85 1440,30"
-            fill="none"
-            stroke="url(#kaineaRimGlow)"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M 0,210 C 430,155 1010,155 1440,210"
-            fill="none"
-            stroke="url(#kaineaRimGlow)"
-            strokeWidth="1.5"
+            d="M -90,62 C 430,112 1010,112 1530,62 L 1530,258 C 1010,208 430,208 -90,258 Z"
+            fill="url(#kaineaMutedBody)"
+            filter="url(#kaineaMistInner)"
           />
         </svg>
 
