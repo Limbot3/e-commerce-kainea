@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { API, createIdempotencyKey } from '../services/api';
 import { useStore } from '../context/StoreContext';
 import { formatIDR, resolveAssetUrl } from '../config/constants';
+import BrandText from '../components/BrandText';
 
 const COURIERS = [
   { name: 'JNE Reguler', cost: 15000 },
@@ -215,7 +216,7 @@ export default function CheckoutPage() {
             style={{ color: '#666', fontSize: 13, maxWidth: 520, margin: '0 auto' }}
           >
             {t.checkout.receiptRefLead} <strong>{completedOrder.orderNumber}</strong>{' '}
-            {t.checkout.receiptRefMid}{' '}
+            <BrandText text={t.checkout.receiptRefMid} />{' '}
             {isPaid ? t.checkout.receiptPaidTail : t.checkout.receiptUnpaidTail}
           </p>
 
@@ -314,7 +315,9 @@ export default function CheckoutPage() {
                     onClick={() => setDeliveryMethod('Delivery')}
                   >
                     <strong>{t.checkout.deliveryTileTitle}</strong>
-                    <span>{t.checkout.deliveryTileSub}</span>
+                    <span>
+                      <BrandText text={t.checkout.deliveryTileSub} />
+                    </span>
                   </button>
                   <button
                     type="button"
@@ -402,7 +405,10 @@ export default function CheckoutPage() {
                   </div>
                 ) : (
                   <div className="payment-instructions justify-copy">
-                    <strong>{t.checkout.pickupNoticeLead}</strong> {t.checkout.pickupNoticeBody}
+                    <strong>
+                      <BrandText text={t.checkout.pickupNoticeLead} />
+                    </strong>{' '}
+                    <BrandText text={t.checkout.pickupNoticeBody} />
                   </div>
                 )}
               </section>
@@ -429,7 +435,8 @@ export default function CheckoutPage() {
                 </div>
 
                 <div className="payment-instructions justify-copy">
-                  <strong>{t.checkout.reassureLead}</strong> {t.checkout.reassureBody}
+                  <strong>{t.checkout.reassureLead}</strong>{' '}
+                  <BrandText text={t.checkout.reassureBody} />
                 </div>
 
                 <div className="form-group" style={{ marginTop: 16, marginBottom: 0 }}>

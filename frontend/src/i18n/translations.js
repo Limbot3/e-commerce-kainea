@@ -7,6 +7,8 @@ export const TRANSLATIONS = {
       account: 'Akun Saya | KAINÈA',
       admin: 'Konsol Admin | KAINÈA',
       productNotFound: 'Produk Tidak Ditemukan | KAINÈA',
+      privacy: 'Kebijakan Privasi | KAINÈA',
+      cookies: 'Kebijakan Cookie | KAINÈA',
     },
     nav: {
       searchPlaceholder: 'Cari koleksi, motif, daerah...',
@@ -47,7 +49,11 @@ export const TRANSLATIONS = {
       addressSettings: 'Pengaturan Alamat',
       colAtelier: 'Atelier & Kontak',
       atelierHours: 'Senin – Sabtu, 10.00 – 20.00 WIB',
-      copyright: '© 2026 PT KAINÈA NUSANTARA. Seluruh hak cipta dilindungi.',
+      copyright: '© 2026 KAINÈA NUSANTARA. Seluruh hak cipta dilindungi.',
+      privacyLink: 'Kebijakan Privasi',
+      cookieLink: 'Kebijakan Cookie',
+      cookieSettingsLink: 'Pengaturan Cookie',
+      horizonBadge: 'Jurnal KAINÈA',
     },
     home: {
       heroSubtitle: 'Mewah dalam sederhana, agung dalam budaya.',
@@ -627,6 +633,148 @@ export const TRANSLATIONS = {
         customer: 'Pelanggan',
       },
     },
+    cookies: {
+      bannerEyebrow: 'Privasi & Cookie',
+      bannerTitle: 'Pengalaman Digital KAINÈA',
+      bannerBody:
+        'Kami menggunakan cookie dan penyimpanan lokal untuk menjaga keamanan sesi akun, keranjang belanja, proteksi transaksi idempoten, serta memahami performa katalog KAINÈA secara anonim.',
+      acceptAll: 'Terima Semua',
+      essentialOnly: 'Hanya Esensial',
+      customize: 'Pengaturan Cookie',
+      privacyLink: 'Kebijakan Privasi',
+      cookieLink: 'Kebijakan Cookie',
+      modalEyebrow: 'Pusat Preferensi Privasi',
+      modalTitle: 'Pengaturan Cookie KAINÈA',
+      modalIntro:
+        'Anda memiliki kendali penuh atas preferensi cookie di KAINÈA. Cookie esensial diperlukan agar keranjang belanja, otentikasi akun, pilihan bahasa, dan pembayaran idempoten berjalan aman.',
+      alwaysActive: 'Selalu Aktif',
+      categories: {
+        necessary: {
+          title: 'Cookie Esensial & Keamanan Transaksi',
+          desc: 'Wajib aktif untuk menyimpan sesi login, isi tas belanja, pilihan bahasa (ID/EN), serta kunci Idempotency-Key pencegah tagihan ganda.',
+        },
+        analytics: {
+          title: 'Cookie Analitik & Performa Katalog',
+          desc: 'Membantu KAINÈA mengukur kecepatan muat halaman, kelancaran navigasi koleksi, dan kualitas layanan pelanggan secara agregat.',
+        },
+        marketing: {
+          title: 'Cookie Personalisasi & Kurasi Editorial',
+          desc: 'Menyimpan sinkronisasi daftar keinginan (Wishlist) dan preferensi penawaran apresiasi kunjungan di butik digital KAINÈA.',
+        },
+      },
+      savePrefs: 'Simpan Preferensi',
+      savedToast: 'Preferensi cookie Anda telah disimpan.',
+      acceptedToast: 'Seluruh preferensi cookie KAINÈA diaktifkan.',
+      essentialToast: 'Hanya cookie esensial yang diaktifkan.',
+    },
+    legal: {
+      eyebrow: 'Dokumen Hukum & Transparansi Pelanggan',
+      updated: 'Terakhir diperbarui: 30 November 2026',
+      tabPrivacy: 'Kebijakan Privasi',
+      tabCookies: 'Kebijakan Cookie',
+      manageCookiesBtn: 'Kelola Preferensi Cookie',
+      backToShop: '← Kembali ke Koleksi KAINÈA',
+      contactCardTitle: 'Layanan Pelindung Data & Concierge KAINÈA',
+      contactCardCopy:
+        'Apabila Anda memiliki pertanyaan terkait perlindungan data pribadi, penghapusan akun, atau penggunaan cookie di platform KAINÈA, silakan hubungi tim kami:',
+      privacy: {
+        title: 'Kebijakan Privasi KAINÈA',
+        lead:
+          'KAINÈA menghormati privasi setiap pelanggan dan berkomitmen melindungi seluruh data pribadi Anda sesuai Undang-Undang Perlindungan Data Pribadi (UU PDP No. 27 Tahun 2022) Republik Indonesia serta standar keamanan e-commerce modern.',
+        sections: [
+          {
+            heading: '1. Informasi Pribadi yang Kami Kumpulkan',
+            paragraphs: [
+              'Saat Anda menjelajahi koleksi, mendaftarkan akun, atau menyelesaikan transaksi di KAINÈA, kami mengumpulkan informasi yang relevan untuk memproses pesanan Anda secara akurat:',
+            ],
+            bullets: [
+              'Identitas Akun: Nama lengkap, alamat email, nomor telepon/WhatsApp, dan kata sandi yang dienkripsi satu arah (scrypt cryptographic hash).',
+              'Data Pengiriman: Alamat lengkap penerima, kota/kabupaten, kode pos, serta catatan khusus pengemasan ke butik atau alamat tujuan.',
+              'Data Transaksi & Idempotensi: Riwayat pesanan, metode pembayaran (QRIS, Virtual Account, E-Wallet, atau Kartu), nomor resi pengiriman, serta sidik jari permintaan (Idempotency-Key) untuk mencegah duplikasi transaksi.',
+            ],
+          },
+          {
+            heading: '2. Tujuan Penggunaan Data Pelanggan',
+            paragraphs: [
+              'KAINÈA memproses data pribadi Anda semata-mata untuk menghadirkan pengalaman belanja rumah mode yang aman, transparan, dan terpersonalisasi:',
+            ],
+            bullets: [
+              'Memverifikasi ketersediaan stok tenun secara real-time dan memproses pemenuhan pesanan dari KAINÈA Flagship Atelier Jakarta.',
+              'Menyediakan pembaruan status pelacakan paket langsung dan dokumen invoice resmi di halaman Akun Saya.',
+              'Mengirimkan kabar rilisan kapsul tenun terbaru melalui Jurnal KAINÈA apabila Anda mendaftarkan email secara sukarela.',
+            ],
+          },
+          {
+            heading: '3. Keamanan Transaksi & Proteksi Idempoten',
+            paragraphs: [
+              'Seluruh komunikasi antara peramban Anda dan server KAINÈA dilindungi otentikasi token terverifikasi, validasi tanda tangan kriptografi SHA-512 pada notifikasi pembayaran, serta mekanisme Idempotency-Key berbasis SHA-256 sehingga klik ganda atau gangguan jaringan tidak pernah menimbulkan pemotongan saldo berulang.',
+            ],
+          },
+          {
+            heading: '4. Pembagian Data dengan Mitra Resmi',
+            paragraphs: [
+              'KAINÈA tidak pernah menjual atau menyewakan data pribadi pelanggan kepada pihak ketiga. Data pengiriman dan nominal tagihan hanya diteruskan secara terbatas kepada mitra kurir ekspedisi (JNE, SiCepat, GoSend) dan gerbang pembayaran resmi guna menyelesaikan pengiriman karya pesanan Anda.',
+            ],
+          },
+          {
+            heading: '5. Hak Pelanggan atas Data Pribadi',
+            paragraphs: [
+              'Anda berhak mengakses, memperbarui alamat dan profil kapan saja melalui menu Akun Saya, menarik persetujuan cookie non-esensial, maupun mengajukan permintaan koreksi atau penghapusan data melalui concierge@kainea.id.',
+            ],
+          },
+        ],
+      },
+      cookies: {
+        title: 'Kebijakan Cookie KAINÈA',
+        lead:
+          'Dokumen ini menjelaskan bagaimana KAINÈA menggunakan cookie dan penyimpanan peramban lokal (Local Storage & Session Storage) agar situs berjalan cepat, responsif, dan aman di seluruh perangkat.',
+        storageHeading: 'Daftar Penyimpanan Lokal yang Digunakan KAINÈA',
+        colKey: 'Kunci Penyimpanan',
+        colCategory: 'Kategori',
+        colPurpose: 'Fungsi & Masa Simpan',
+        storageRows: [
+          {
+            key: 'kainea_token / kainea_user',
+            category: 'Esensial',
+            purpose: 'Menjaga sesi login pelanggan atau administrator secara aman hingga keluar sesi.',
+          },
+          {
+            key: 'kainea_cart / kainea_voucher',
+            category: 'Esensial',
+            purpose: 'Menyimpan pilihan produk, ukuran, kuantitas tas belanja, dan kode promo aktif.',
+          },
+          {
+            key: 'kainea_lang',
+            category: 'Esensial',
+            purpose: 'Mengingat preferensi bahasa antarmuka Anda (Bahasa Indonesia atau English).',
+          },
+          {
+            key: 'kainea_cookie_consent',
+            category: 'Esensial',
+            purpose: 'Menyimpan bukti persetujuan dan pilihan kategori cookie Anda.',
+          },
+          {
+            key: 'kainea_wishlist',
+            category: 'Personalisasi',
+            purpose: 'Menyimpan daftar karya tenun favorit Anda agar mudah ditemukan kembali.',
+          },
+        ],
+        sections: [
+          {
+            heading: '1. Apa Itu Cookie & Penyimpanan Lokal?',
+            paragraphs: [
+              'Cookie dan Web Storage adalah berkas data berukuran kecil yang disimpan secara aman oleh peramban di perangkat Anda. Teknologi ini memungkinkan KAINÈA mengenali tas belanja Anda, mempertahankan bahasa pilihan tanpa memuat ulang halaman, serta melindungi alur pembayaran.',
+            ],
+          },
+          {
+            heading: '2. Cara Mengatur Preferensi Cookie Anda',
+            paragraphs: [
+              'Anda dapat mengubah persetujuan cookie analitik maupun personalisasi kapan saja melalui tombol "Kelola Preferensi Cookie" di atas atau tautan "Pengaturan Cookie" di bagian bawah halaman KAINÈA. Penonaktifan cookie non-esensial tidak akan mengurangi kenyamanan Anda dalam berbelanja.',
+            ],
+          },
+        ],
+      },
+    },
   },
 
   en: {
@@ -637,6 +785,8 @@ export const TRANSLATIONS = {
       account: 'My Account | KAINÈA',
       admin: 'Backoffice Admin | KAINÈA',
       productNotFound: 'Product Not Found | KAINÈA',
+      privacy: 'Privacy Policy | KAINÈA',
+      cookies: 'Cookie Policy | KAINÈA',
     },
     nav: {
       searchPlaceholder: 'Search products, motifs, regions...',
@@ -677,7 +827,11 @@ export const TRANSLATIONS = {
       addressSettings: 'Shipping Address Book',
       colAtelier: 'Atelier & Contact',
       atelierHours: 'Mon – Sat, 10:00 AM – 8:00 PM WIB',
-      copyright: '© 2026 PT KAINÈA NUSANTARA. All rights reserved.',
+      copyright: '© 2026 KAINÈA NUSANTARA. All rights reserved.',
+      privacyLink: 'Privacy Policy',
+      cookieLink: 'Cookie Policy',
+      cookieSettingsLink: 'Cookie Settings',
+      horizonBadge: 'KAINÈA Journal',
     },
     home: {
       heroSubtitle: 'Refined in simplicity, noble in heritage.',
@@ -1248,6 +1402,148 @@ export const TRANSLATIONS = {
       role: {
         admin: 'Admin',
         customer: 'Customer',
+      },
+    },
+    cookies: {
+      bannerEyebrow: 'Privacy & Cookies',
+      bannerTitle: 'The KAINÈA Digital Experience',
+      bannerBody:
+        'We use cookies and local browser storage to safeguard your account session, shopping bag, idempotent checkout protection, and anonymous catalog performance insights at KAINÈA.',
+      acceptAll: 'Accept All',
+      essentialOnly: 'Essential Only',
+      customize: 'Cookie Settings',
+      privacyLink: 'Privacy Policy',
+      cookieLink: 'Cookie Policy',
+      modalEyebrow: 'Privacy Preference Center',
+      modalTitle: 'KAINÈA Cookie Preferences',
+      modalIntro:
+        'You are in full control of your cookie preferences on KAINÈA. Strictly necessary storage keeps your shopping bag, authentication, language selection, and idempotent payment protection working reliably.',
+      alwaysActive: 'Always Active',
+      categories: {
+        necessary: {
+          title: 'Strictly Necessary & Checkout Security',
+          desc: 'Required for secure sign-in sessions, shopping bag persistence, language selection (ID/EN), and Idempotency-Key duplicate-charge prevention.',
+        },
+        analytics: {
+          title: 'Analytics & Catalog Performance',
+          desc: 'Helps KAINÈA measure page load speed, collection navigation responsiveness, and overall storefront reliability in aggregate.',
+        },
+        marketing: {
+          title: 'Personalization & Editorial Curation',
+          desc: 'Remembers your saved Wishlist pieces and tailored boutique appreciation offers during your visit to KAINÈA.',
+        },
+      },
+      savePrefs: 'Save Preferences',
+      savedToast: 'Your cookie preferences have been saved.',
+      acceptedToast: 'All KAINÈA cookie preferences enabled.',
+      essentialToast: 'Strictly necessary cookies only enabled.',
+    },
+    legal: {
+      eyebrow: 'Legal Documentation & Client Transparency',
+      updated: 'Last updated: November 30, 2026',
+      tabPrivacy: 'Privacy Policy',
+      tabCookies: 'Cookie Policy',
+      manageCookiesBtn: 'Manage Cookie Preferences',
+      backToShop: '← Return to KAINÈA Collection',
+      contactCardTitle: 'KAINÈA Data Protection & Client Concierge',
+      contactCardCopy:
+        'For inquiries regarding personal data protection, account deletion requests, or cookie governance across KAINÈA, please reach our concierge desk:',
+      privacy: {
+        title: 'KAINÈA Privacy Policy',
+        lead:
+          'KAINÈA respects the privacy of every client and is committed to safeguarding your personal data in accordance with Indonesia’s Personal Data Protection Act (UU PDP No. 27/2022) and international e-commerce security practices.',
+        sections: [
+          {
+            heading: '1. Personal Information We Collect',
+            paragraphs: [
+              'When you explore our collections, create an account, or place an order with KAINÈA, we collect only the information required to fulfill your pieces accurately:',
+            ],
+            bullets: [
+              'Account Identity: Full name, email address, phone/WhatsApp number, and one-way scrypt-hashed password credentials.',
+              'Delivery Details: Recipient street address, city/regency, postal code, and optional boutique gift-wrapping or pickup instructions.',
+              'Transaction & Idempotency Records: Order references, selected payment channel (QRIS, Virtual Account, E-Wallet, or Card), courier tracking numbers, and SHA-256 Idempotency-Key request fingerprints.',
+            ],
+          },
+          {
+            heading: '2. How We Use Client Information',
+            paragraphs: [
+              'KAINÈA processes personal data exclusively to deliver a refined, transparent, and dependable luxury shopping experience:',
+            ],
+            bullets: [
+              'Verifying live artisan textile inventory and dispatching orders from the KAINÈA Flagship Atelier in South Jakarta.',
+              'Providing real-time shipment tracking updates and official downloadable invoices inside your My Account portal.',
+              'Sharing curated capsule release stories via the KAINÈA Journal when you voluntarily subscribe to our newsletter.',
+            ],
+          },
+          {
+            heading: '3. Transaction Security & Idempotency Protection',
+            paragraphs: [
+              'All interactions between your browser and KAINÈA servers are protected by authenticated session tokens, SHA-512 cryptographic payment webhook verification, and deterministic Idempotency-Key locks so accidental double clicks or network retries never result in duplicate charges.',
+            ],
+          },
+          {
+            heading: '4. Limited Sharing with Trusted Partners',
+            paragraphs: [
+              'KAINÈA never sells or rents client personal data to third parties. Necessary delivery and settlement details are shared strictly with your chosen logistics partner (JNE, SiCepat, GoSend) and payment channel to complete fulfillment.',
+            ],
+          },
+          {
+            heading: '5. Your Privacy Rights',
+            paragraphs: [
+              'You may review and update your profile and shipping address anytime via My Account, adjust non-essential cookie preferences, or request data access and erasure by contacting concierge@kainea.id.',
+            ],
+          },
+        ],
+      },
+      cookies: {
+        title: 'KAINÈA Cookie Policy',
+        lead:
+          'This policy explains how KAINÈA uses cookies and browser Web Storage (Local Storage & Session Storage) to ensure fast, responsive, and secure browsing across all devices.',
+        storageHeading: 'Browser Storage Keys Used by KAINÈA',
+        colKey: 'Storage Key',
+        colCategory: 'Category',
+        colPurpose: 'Purpose & Retention',
+        storageRows: [
+          {
+            key: 'kainea_token / kainea_user',
+            category: 'Essential',
+            purpose: 'Maintains your authenticated client or admin session securely until sign-out.',
+          },
+          {
+            key: 'kainea_cart / kainea_voucher',
+            category: 'Essential',
+            purpose: 'Preserves selected pieces, sizes, bag quantities, and active promo codes.',
+          },
+          {
+            key: 'kainea_lang',
+            category: 'Essential',
+            purpose: 'Remembers your preferred storefront language (Bahasa Indonesia or English).',
+          },
+          {
+            key: 'kainea_cookie_consent',
+            category: 'Essential',
+            purpose: 'Stores your recorded cookie consent and category preferences.',
+          },
+          {
+            key: 'kainea_wishlist',
+            category: 'Personalization',
+            purpose: 'Keeps your curated Wishlist pieces saved for future visits.',
+          },
+        ],
+        sections: [
+          {
+            heading: '1. What Are Cookies & Local Storage?',
+            paragraphs: [
+              'Cookies and browser Web Storage are small data records stored securely on your device. They enable KAINÈA to remember your shopping bag, switch languages seamlessly without reloading, and protect checkout integrity.',
+            ],
+          },
+          {
+            heading: '2. Managing Your Cookie Preferences',
+            paragraphs: [
+              'You can update analytics and personalization preferences anytime using the "Manage Cookie Preferences" button above or the "Cookie Settings" link in the KAINÈA footer. Declining non-essential cookies will never restrict your ability to shop.',
+            ],
+          },
+        ],
       },
     },
   },

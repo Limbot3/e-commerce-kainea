@@ -5,6 +5,7 @@ import { API } from '../services/api';
 import { formatIDR, resolveAssetUrl } from '../config/constants';
 import ZaraCloseButton from './ZaraCloseButton';
 import { ZaraInlineLoader } from './ZaraLoader';
+import BrandText from './BrandText';
 
 export default function GlobalModals() {
   const navigate = useNavigate();
@@ -591,8 +592,12 @@ export default function GlobalModals() {
           }}
         >
           <div className="modal-content confirm-dialog-box" role="alertdialog" aria-modal="true">
-            <h3 className="confirm-dialog-title">{confirmState.title}</h3>
-            <p className="confirm-dialog-msg">{confirmState.message}</p>
+            <h3 className="confirm-dialog-title">
+              <BrandText text={confirmState.title} />
+            </h3>
+            <p className="confirm-dialog-msg">
+              <BrandText text={confirmState.message} />
+            </p>
             <div className="confirm-dialog-actions">
               <button
                 type="button"
@@ -620,7 +625,9 @@ export default function GlobalModals() {
             <span className={`toast-badge toast-badge-${toast.type}`}>{toast.meta.icon}</span>
             <div className="toast-body">
               <strong className="toast-title">{toast.meta.title}</strong>
-              <span className="toast-msg">{toast.message}</span>
+              <span className="toast-msg">
+                <BrandText text={toast.message} />
+              </span>
             </div>
             <ZaraCloseButton
               size={14}

@@ -21,6 +21,7 @@ export const STORAGE_KEYS = {
   VOUCHER: 'kainea_voucher',
   WISHLIST: 'kainea_wishlist',
   LANG: 'kainea_lang',
+  COOKIES: 'kainea_cookie_consent',
 };
 
 export function formatIDR(amount) {

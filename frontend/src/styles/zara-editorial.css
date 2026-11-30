@@ -732,3 +732,767 @@ header.site-header.is-transparent .search-box:focus {
     padding-top: 72px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   7. Concave Warm-Brown Horizon Gradient Subscribe Section
+   -------------------------------------------------------------------------- */
+footer {
+  border-top: none;
+}
+
+.footer-newsletter.newsletter-concave-brown {
+  position: relative;
+  overflow: hidden;
+  background-color: #fffdf8;
+  padding: 0;
+  border-bottom: 1px solid #e9e2da;
+  isolation: isolate;
+}
+
+.newsletter-top-cap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 165px;
+  background: #120a06;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.newsletter-dome-top {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -115px;
+  width: 126%;
+  min-width: 960px;
+  height: 445px;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 52% at 50% 42%,
+    #120a06 0%,
+    #1b1008 49%,
+    #3d2313 69%,
+    #7b4b2a 83%,
+    #c6966c 93%,
+    rgba(255, 253, 248, 0) 100%
+  );
+  filter: blur(22px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.newsletter-horizon-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54%;
+  height: 110px;
+  background: radial-gradient(
+    58% 48px at 50% 50%,
+    #ffffff 0%,
+    rgba(255, 251, 244, 0.96) 52%,
+    rgba(245, 226, 204, 0.35) 82%,
+    rgba(255, 253, 248, 0) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.newsletter-dome-bottom {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -155px;
+  width: 126%;
+  min-width: 960px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 52% at 50% 58%,
+    #120a06 0%,
+    #1b1008 47%,
+    #3d2313 68%,
+    #7b4b2a 82%,
+    #c6966c 92%,
+    rgba(255, 253, 248, 0) 100%
+  );
+  filter: blur(22px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.newsletter-bottom-cap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  background: linear-gradient(180deg, rgba(18, 10, 6, 0) 0%, #120a06 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.footer-newsletter-inner.newsletter-concave-inner {
+  position: relative;
+  z-index: 4;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 68px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.newsletter-copy-centered h4 {
+  font-size: clamp(22px, 3.2vw, 34px);
+  font-weight: 300;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #fffcf8;
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.newsletter-copy-centered p {
+  font-size: 13.5px;
+  color: rgba(255, 244, 232, 0.76);
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+.newsletter-form.newsletter-form-concave {
+  max-width: 470px;
+  width: 100%;
+  background: rgba(255, 250, 244, 0.08);
+  border: 1px solid rgba(255, 236, 214, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 4px;
+}
+
+.newsletter-form.newsletter-form-concave input {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  padding: 11px 14px;
+  font-size: 12.5px;
+}
+
+.newsletter-form.newsletter-form-concave input::placeholder {
+  color: rgba(255, 240, 224, 0.62);
+}
+
+.newsletter-form.newsletter-form-concave input:focus {
+  outline: none;
+}
+
+.newsletter-form.newsletter-form-concave button {
+  background: #f8efe4;
+  color: #1a0f08;
+  border: 1px solid #f8efe4;
+  font-weight: 600;
+  padding: 11px 24px;
+  letter-spacing: 1.6px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.newsletter-form.newsletter-form-concave button:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+.newsletter-concave-stage {
+  position: relative;
+  z-index: 4;
+  height: 215px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 22px;
+}
+
+.newsletter-bottom-pill-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.newsletter-pill-line {
+  width: 78px;
+  height: 1px;
+  position: relative;
+}
+
+.newsletter-pill-line-left {
+  background: linear-gradient(90deg, rgba(255, 238, 220, 0) 0%, rgba(255, 238, 220, 0.55) 100%);
+}
+
+.newsletter-pill-line-right {
+  background: linear-gradient(90deg, rgba(255, 238, 220, 0.55) 0%, rgba(255, 238, 220, 0) 100%);
+}
+
+.newsletter-pill-line-left::after,
+.newsletter-pill-line-right::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #f5e2cc;
+  transform: translateY(-50%);
+}
+
+.newsletter-pill-line-left::after {
+  right: 0;
+}
+
+.newsletter-pill-line-right::before {
+  left: 0;
+}
+
+.newsletter-bottom-pill {
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 235, 214, 0.26);
+  background: rgba(20, 11, 6, 0.72);
+  color: rgba(255, 244, 232, 0.88);
+  font-size: 10.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   8. Footer Legal Bar, Left Drawer Legal Links & Cookie Consent System
+   -------------------------------------------------------------------------- */
+.footer-bottom-inner.footer-bottom-split {
+  justify-content: space-between;
+  text-align: left;
+}
+
+.footer-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-legal-links a,
+.footer-cookie-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 11.5px;
+  color: #666666;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.footer-legal-links a:hover,
+.footer-cookie-btn:hover {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer-legal-sep {
+  color: #cccccc;
+}
+
+.zara-left-legal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  letter-spacing: 1.2px;
+}
+
+.zara-left-legal a:hover {
+  color: #000000;
+  text-decoration: underline;
+}
+
+/* Cookie Consent Floating Bottom Bar */
+.cookie-banner {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  z-index: 3900;
+  max-width: 1160px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid #000000;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: zaraEditorialFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cookie-banner-inner {
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cookie-banner-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.cookie-banner-eyebrow {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #7a4b2a;
+  margin-bottom: 4px;
+}
+
+.cookie-banner-title {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 5px;
+}
+
+.cookie-banner-desc {
+  font-size: 12.5px;
+  color: #555555;
+  line-height: 1.6;
+}
+
+.cookie-inline-link {
+  color: #000000;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.cookie-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.cookie-btn {
+  padding: 11px 18px;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.cookie-btn-solid {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+}
+
+.cookie-btn-solid:hover {
+  background: #2b1a10;
+  border-color: #2b1a10;
+}
+
+.cookie-btn-outline {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+.cookie-btn-outline:hover {
+  background: #f5f5f5;
+}
+
+.cookie-btn-ghost {
+  background: transparent;
+  color: #444444;
+  border: 1px solid transparent;
+  text-decoration: underline;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.cookie-btn-ghost:hover {
+  color: #000000;
+}
+
+/* Cookie Preferences Modal */
+.cookie-modal-box {
+  max-width: 580px;
+  padding: 40px 36px 32px;
+  border: 1px solid #000000;
+}
+
+.cookie-modal-title {
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.cookie-modal-intro {
+  font-size: 13px;
+  color: #555555;
+  line-height: 1.65;
+  margin-bottom: 22px;
+}
+
+.cookie-pref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cookie-pref-item {
+  border: 1px solid #e6e6e6;
+  padding: 16px 18px;
+  background: #fafafa;
+}
+
+.cookie-pref-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.cookie-pref-head strong {
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  color: #000000;
+}
+
+.cookie-pref-item p {
+  font-size: 12px;
+  color: #666666;
+  line-height: 1.6;
+}
+
+.cookie-always-badge {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  background: #ececec;
+  color: #333333;
+  white-space: nowrap;
+}
+
+.cookie-switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 22px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.cookie-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.cookie-switch-slider {
+  position: absolute;
+  inset: 0;
+  background-color: #cccccc;
+  transition: background-color 0.25s ease;
+}
+
+.cookie-switch-slider::before {
+  content: '';
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #ffffff;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cookie-switch input:checked + .cookie-switch-slider {
+  background-color: #000000;
+}
+
+.cookie-switch input:checked + .cookie-switch-slider::before {
+  transform: translateX(20px);
+}
+
+.cookie-modal-footer {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Privacy Policy & Cookie Policy Editorial Pages
+   -------------------------------------------------------------------------- */
+.legal-page {
+  background: #ffffff;
+  min-height: 72vh;
+}
+
+.legal-hero {
+  background: linear-gradient(180deg, #f7f3ee 0%, #ffffff 100%);
+  border-bottom: 1px solid #eaeaea;
+  padding: 58px 32px 0;
+}
+
+.legal-hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.legal-title {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 300;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 8px 0 8px;
+}
+
+.legal-updated {
+  font-size: 12px;
+  color: #777777;
+  margin-bottom: 28px;
+}
+
+.legal-tabs {
+  display: flex;
+  gap: 28px;
+}
+
+.legal-tab {
+  padding-bottom: 14px;
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #777777;
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.legal-tab:hover,
+.legal-tab.active {
+  color: #000000;
+  border-bottom-color: #000000;
+}
+
+.legal-body {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 44px 32px 76px;
+}
+
+.legal-lead {
+  font-size: 15px;
+  line-height: 1.85;
+  color: #222222;
+  margin-bottom: 32px;
+}
+
+.legal-cookie-cta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  background: #faf7f3;
+  border: 1px solid #e5dcd2;
+  margin-bottom: 34px;
+}
+
+.legal-cookie-cta-bar span {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.6;
+}
+
+.legal-cookie-pref-btn {
+  width: auto;
+  padding: 11px 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.legal-section {
+  margin-bottom: 32px;
+}
+
+.legal-section h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 12px;
+}
+
+.legal-section p {
+  font-size: 13.8px;
+  color: #444444;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.legal-bullets {
+  padding-left: 20px;
+  margin-top: 8px;
+}
+
+.legal-bullets li {
+  font-size: 13.5px;
+  color: #444444;
+  line-height: 1.75;
+  margin-bottom: 8px;
+}
+
+.legal-storage-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.legal-storage-table th,
+.legal-storage-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eaeaea;
+  vertical-align: top;
+}
+
+.legal-storage-table th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #666666;
+  background: #fafafa;
+}
+
+.legal-storage-table code {
+  font-family: monospace;
+  font-size: 12px;
+  background: #f4f4f4;
+  padding: 2px 6px;
+  color: #111111;
+}
+
+.legal-contact-card {
+  margin-top: 40px;
+  padding: 26px 28px;
+  background: #fafafa;
+  border: 1px solid #e6e6e6;
+}
+
+.legal-contact-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.legal-contact-card p {
+  font-size: 13px;
+  color: #555555;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.legal-contact-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: #222222;
+}
+
+.legal-contact-meta a {
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .cookie-banner-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 20px;
+    gap: 16px;
+  }
+  .cookie-banner-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .legal-cookie-cta-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-newsletter-inner.newsletter-concave-inner {
+    padding: 52px 18px 20px;
+  }
+  .newsletter-form.newsletter-form-concave {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .newsletter-form.newsletter-form-concave input {
+    background: rgba(255, 250, 244, 0.1);
+    border: 1px solid rgba(255, 236, 214, 0.32);
+    width: 100%;
+  }
+  .newsletter-concave-stage {
+    height: 185px;
+  }
+  .newsletter-pill-line {
+    width: 44px;
+  }
+  .cookie-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+  .cookie-banner-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .cookie-btn-ghost {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+  .cookie-modal-box {
+    padding: 36px 20px 24px;
+  }
+  .cookie-modal-footer {
+    grid-template-columns: 1fr;
+  }
+  .legal-hero {
+    padding: 40px 20px 0;
+  }
+  .legal-body {
+    padding: 32px 20px 56px;
+  }
+}

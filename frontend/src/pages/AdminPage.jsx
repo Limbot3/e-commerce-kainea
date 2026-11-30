@@ -5,6 +5,7 @@ import { useStore } from '../context/StoreContext';
 import { formatIDR, formatDateID, resolveAssetUrl } from '../config/constants';
 import { localizeProduct, localizeVoucher } from '../i18n/translations';
 import ZaraCloseButton from '../components/ZaraCloseButton';
+import BrandText from '../components/BrandText';
 
 const EMPTY_PRODUCT_FORM = {
   id: '',
@@ -293,7 +294,9 @@ export default function AdminPage() {
             <div className="admin-page-header">
               <div>
                 <p className="section-eyebrow">{t.admin.ovEyebrow}</p>
-                <h1>{t.admin.ovTitle}</h1>
+                <h1>
+                  <BrandText text={t.admin.ovTitle} />
+                </h1>
               </div>
             </div>
 

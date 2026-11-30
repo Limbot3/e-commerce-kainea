@@ -56,6 +56,8 @@ export function StoreProvider({ children }) {
   });
   const [snapRequest, setSnapRequest] = useState(null);
   const [trackerState, setTrackerState] = useState({ open: false, initialCode: '', onUpdate: null });
+  const [cookieConsent, setCookieConsent] = useState(() => readJson(STORAGE_KEYS.COOKIES, null));
+  const [cookieModalOpen, setCookieModalOpen] = useState(false);
 
   const isAuthenticated = Boolean(token && user);
   const isAdmin = Boolean(isAuthenticated && user?.role === 'admin');
@@ -373,6 +375,27 @@ export function StoreProvider({ children }) {
     setTrackerState((prev) => ({ ...prev, open: false }));
   }, []);
 
+  const openCookieModal = useCallback(() => {
+    setCookieModalOpen(true);
+  }, []);
+
+  const closeCookieModal = useCallback(() => {
+    setCookieModalOpen(false);
+  }, []);
+
+  const saveCookieConsent = useCallback((prefs) => {
+    const payload = {
+      necessary: true,
+      analytics: Boolean(prefs?.analytics),
+      marketing: Boolean(prefs?.marketing),
+      updatedAt: new Date().toISOString(),
+    };
+    writeJson(STORAGE_KEYS.COOKIES, payload);
+    setCookieConsent(payload);
+    setCookieModalOpen(false);
+    return payload;
+  }, []);
+
   const value = useMemo(
     () => ({
       lang,
@@ -418,6 +441,11 @@ export function StoreProvider({ children }) {
       trackerState,
       openTracker,
       closeTracker,
+      cookieConsent,
+      cookieModalOpen,
+      openCookieModal,
+      closeCookieModal,
+      saveCookieConsent,
     }),
     [
       lang,
@@ -461,6 +489,11 @@ export function StoreProvider({ children }) {
       trackerState,
       openTracker,
       closeTracker,
+      cookieConsent,
+      cookieModalOpen,
+      openCookieModal,
+      closeCookieModal,
+      saveCookieConsent,
     ]
   );
 

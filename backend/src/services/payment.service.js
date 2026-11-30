@@ -64,7 +64,7 @@ const paymentService = {
 
     return {
       snapToken,
-      merchantName: 'PT KAINÈA NUSANTARA',
+      merchantName: 'KAINÈA NUSANTARA',
       environment: 'SANDBOX SIMULATOR',
       expiresAt,
       order: {

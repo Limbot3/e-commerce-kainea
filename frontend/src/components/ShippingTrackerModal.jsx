@@ -5,6 +5,7 @@ import { formatDateTimeID } from '../config/constants';
 import { localizeTrackingData } from '../i18n/translations';
 import ZaraCloseButton from './ZaraCloseButton';
 import { ZaraInlineLoader } from './ZaraLoader';
+import BrandText from './BrandText';
 
 export default function ShippingTrackerModal() {
   const { lang, t, trackerState, closeTracker, isAuthenticated, showToast } = useStore();
@@ -254,7 +255,9 @@ export default function ShippingTrackerModal() {
               <div className="tracker-route-card">
                 <div className="route-point">
                   <span>{t.tracker.originLabel}</span>
-                  <strong>KAINÈA Atelier, Jakarta</strong>
+                  <strong>
+                    <span className="kainea-brand">KAINÈA</span> Atelier, Jakarta
+                  </strong>
                 </div>
                 <div className="route-arrow">{tracking.courier} &rarr;</div>
                 <div className="route-point route-point-dest">
@@ -345,9 +348,11 @@ export default function ShippingTrackerModal() {
                   <div key={ev.id || idx} className={`timeline-node ${idx === 0 ? 'latest' : ''}`}>
                     <div className="timeline-title">{ev.title}</div>
                     <div className="timeline-meta">
-                      {formatDateTimeID(ev.createdAt, lang)} &bull; {ev.location}
+                      {formatDateTimeID(ev.createdAt, lang)} &bull; <BrandText text={ev.location} />
                     </div>
-                    <div className="timeline-desc">{ev.description}</div>
+                    <div className="timeline-desc">
+                      <BrandText text={ev.description} />
+                    </div>
                     {ev.courierNote && <span className="timeline-note">{ev.courierNote}</span>}
                   </div>
                 ))}

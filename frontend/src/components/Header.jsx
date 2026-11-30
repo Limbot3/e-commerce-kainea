@@ -327,7 +327,15 @@ export default function Header() {
         </nav>
 
         <div className="zara-left-drawer-foot">
-          <span>Nusantara Atelier</span>
+          <div className="zara-left-legal">
+            <Link to="/privacy-policy" onClick={() => setLeftMenuOpen(false)}>
+              {t.footer.privacyLink}
+            </Link>
+            <span>·</span>
+            <Link to="/cookie-policy" onClick={() => setLeftMenuOpen(false)}>
+              {t.footer.cookieLink}
+            </Link>
+          </div>
           <button
             type="button"
             className="lang-single-btn"

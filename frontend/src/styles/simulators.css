@@ -179,7 +179,7 @@
   margin-bottom: 14px;
 }
 .snap-va-num {
-  font-family: 'Parisian', Georgia, serif;
+  font-family: monospace;
   font-size: 19px;
   font-weight: 700;
   letter-spacing: 1.5px;

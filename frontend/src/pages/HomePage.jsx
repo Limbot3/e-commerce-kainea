@@ -5,6 +5,7 @@ import { useStore } from '../context/StoreContext';
 import { formatIDR, resolveAssetUrl } from '../config/constants';
 import { localizeCategory, localizeProduct } from '../i18n/translations';
 import { ZaraProductGridSkeleton } from '../components/ZaraLoader';
+import BrandText from '../components/BrandText';
 
 export default function HomePage() {
   const location = useLocation();
@@ -258,8 +259,12 @@ export default function HomePage() {
           </div>
           <div className="heritage-copy">
             <p className="section-eyebrow">{t.home.heritageEyebrow}</p>
-            <h2>{t.home.heritageTitle}</h2>
-            <p>{t.home.heritageP1}</p>
+            <h2>
+              <BrandText text={t.home.heritageTitle} />
+            </h2>
+            <p>
+              <BrandText text={t.home.heritageP1} />
+            </p>
             <p>{t.home.heritageP2}</p>
           </div>
         </div>

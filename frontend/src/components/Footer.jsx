@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
+import BrandText from './BrandText';
 
 export default function Footer() {
-  const { t, showToast, openTracker } = useStore();
+  const { t, showToast, openTracker, openCookieModal } = useStore();
   const [email, setEmail] = useState('');
 
   const handleNewsletter = (e) => {
@@ -16,13 +17,25 @@ export default function Footer() {
 
   return (
     <footer id="siteFooter">
-      <div className="footer-newsletter">
-        <div className="footer-newsletter-inner">
-          <div className="newsletter-copy">
-            <h4>{t.footer.newsletterTitle}</h4>
-            <p>{t.footer.newsletterCopy}</p>
+      {/* Subscribe Section with Concave Warm Brown Horizon Gradient */}
+      <section className="footer-newsletter newsletter-concave-brown">
+        <div className="newsletter-top-cap" aria-hidden="true" />
+        <div className="newsletter-dome-top" aria-hidden="true" />
+        <div className="newsletter-horizon-beam" aria-hidden="true" />
+        <div className="newsletter-dome-bottom" aria-hidden="true" />
+        <div className="newsletter-bottom-cap" aria-hidden="true" />
+
+        <div className="footer-newsletter-inner newsletter-concave-inner">
+          <div className="newsletter-copy newsletter-copy-centered">
+            <h4>
+              <BrandText text={t.footer.newsletterTitle} />
+            </h4>
+            <p>
+              <BrandText text={t.footer.newsletterCopy} />
+            </p>
           </div>
-          <form className="newsletter-form" onSubmit={handleNewsletter}>
+
+          <form className="newsletter-form newsletter-form-concave" onSubmit={handleNewsletter}>
             <input
               type="email"
               placeholder={t.footer.newsletterPlaceholder}
@@ -33,12 +46,24 @@ export default function Footer() {
             <button type="submit">{t.footer.newsletterBtn}</button>
           </form>
         </div>
-      </div>
+
+        <div className="newsletter-concave-stage" aria-hidden="true">
+          <div className="newsletter-bottom-pill-row">
+            <span className="newsletter-pill-line newsletter-pill-line-left" />
+            <span className="newsletter-bottom-pill">
+              <BrandText text={t.footer.horizonBadge} />
+            </span>
+            <span className="newsletter-pill-line newsletter-pill-line-right" />
+          </div>
+        </div>
+      </section>
 
       <div className="footer-main">
         <div className="footer-brand-col">
           <div className="footer-wordmark">KAINÈA</div>
-          <p className="footer-brand-text justify-copy">{t.footer.brandText}</p>
+          <p className="footer-brand-text justify-copy">
+            <BrandText text={t.footer.brandText} />
+          </p>
         </div>
 
         <div className="footer-column">
@@ -82,13 +107,21 @@ export default function Footer() {
             <li>
               <Link to="/account?tab=profile">{t.footer.addressSettings}</Link>
             </li>
+            <li>
+              <Link to="/privacy-policy">{t.footer.privacyLink}</Link>
+            </li>
+            <li>
+              <Link to="/cookie-policy">{t.footer.cookieLink}</Link>
+            </li>
           </ul>
         </div>
 
         <div className="footer-column">
           <h3>{t.footer.colAtelier}</h3>
           <ul className="footer-contact-list">
-            <li>KAINÈA Flagship Atelier</li>
+            <li>
+              <span className="kainea-brand">KAINÈA</span> Flagship Atelier
+            </li>
             <li>Jl. Kemang Raya No. 18, Jakarta Selatan</li>
             <li>{t.footer.atelierHours}</li>
             <li>
@@ -104,8 +137,23 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <div className="footer-bottom-inner">
-          <p>{t.footer.copyright}</p>
+        <div className="footer-bottom-inner footer-bottom-split">
+          <p>
+            <BrandText text={t.footer.copyright} />
+          </p>
+          <div className="footer-legal-links">
+            <Link to="/privacy-policy">{t.footer.privacyLink}</Link>
+            <span className="footer-legal-sep" aria-hidden="true">
+              &bull;
+            </span>
+            <Link to="/cookie-policy">{t.footer.cookieLink}</Link>
+            <span className="footer-legal-sep" aria-hidden="true">
+              &bull;
+            </span>
+            <button type="button" className="footer-cookie-btn" onClick={openCookieModal}>
+              {t.footer.cookieSettingsLink}
+            </button>
+          </div>
         </div>
       </div>
     </footer>

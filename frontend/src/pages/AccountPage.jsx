@@ -5,6 +5,7 @@ import { useStore } from '../context/StoreContext';
 import { formatIDR, formatDateID, resolveAssetUrl } from '../config/constants';
 import ZaraCloseButton from '../components/ZaraCloseButton';
 import { ZaraInlineLoader } from '../components/ZaraLoader';
+import BrandText from '../components/BrandText';
 
 function statusClass(status) {
   return `status-${String(status || '').toLowerCase()}`;
@@ -247,7 +248,9 @@ export default function AccountPage() {
                     color: 'var(--text-secondary)',
                   }}
                 >
-                  <p style={{ marginBottom: 16 }}>{t.account.emptyOrders}</p>
+                  <p style={{ marginBottom: 16 }}>
+                    <BrandText text={t.account.emptyOrders} />
+                  </p>
                   <Link
                     to="/#catalog"
                     className="btn-solid-full"
@@ -487,7 +490,9 @@ export default function AccountPage() {
               onClick={() => setInvoiceOrder(null)}
             />
             <div>
-              <p className="section-eyebrow">{t.account.invoiceEyebrow}</p>
+              <p className="section-eyebrow">
+                <BrandText text={t.account.invoiceEyebrow} />
+              </p>
               <h2 className="modal-heading" style={{ marginBottom: 4 }}>
                 {invoiceOrder.orderNumber}
               </h2>

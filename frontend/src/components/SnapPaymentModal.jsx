@@ -3,6 +3,7 @@ import { useStore } from '../context/StoreContext';
 import { API, createIdempotencyKey } from '../services/api';
 import { formatIDR } from '../config/constants';
 import ZaraCloseButton from './ZaraCloseButton';
+import BrandText from './BrandText';
 
 function formatFallbackVa(prefix, orderId, phone) {
   const cleanPhone = String(phone || '0812345678')
@@ -68,7 +69,7 @@ function buildFallbackSnapSession(order) {
   const rawPayload = `KAINEA-QRIS-${orderNumber}-${order.grandTotal}`;
   return {
     snapToken: `fallback-${order.id}-${Date.now()}`,
-    merchantName: 'PT KAINÈA NUSANTARA',
+    merchantName: 'KAINÈA NUSANTARA',
     environment: 'SANDBOX SIMULATOR',
     expiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
     order: {
@@ -322,7 +323,9 @@ export default function SnapPaymentModal() {
       >
         <div className="snap-top">
           <div>
-            <div className="snap-merchant">{t.snap.merchantHeader}</div>
+            <div className="snap-merchant">
+              <BrandText text={t.snap.merchantHeader} />
+            </div>
             <div className="snap-amount-label">{t.snap.amountLabel}</div>
             <div className="snap-amount">{formatIDR(session.order.grandTotal)}</div>
             <div className="snap-order-id">

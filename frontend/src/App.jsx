@@ -14,6 +14,7 @@ import Footer from './components/Footer';
 import GlobalModals from './components/GlobalModals';
 import SnapPaymentModal from './components/SnapPaymentModal';
 import ShippingTrackerModal from './components/ShippingTrackerModal';
+import CookieConsent from './components/CookieConsent';
 import { ZaraInitialLoader, ZaraRouteProgress } from './components/ZaraLoader';
 import HomePage from './pages/HomePage';
 import ProductDetailPage from './pages/ProductDetailPage';
@@ -21,6 +22,7 @@ import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
 import AccountPage from './pages/AccountPage';
 import AdminPage from './pages/AdminPage';
+import LegalPage from './pages/LegalPage';
 
 function ScrollRestoration() {
   const { pathname, hash } = useLocation();
@@ -69,6 +71,8 @@ export default function App() {
             <Route path="/cart" element={<CartPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/account" element={<AccountPage />} />
+            <Route path="/privacy-policy" element={<LegalPage docType="privacy" />} />
+            <Route path="/cookie-policy" element={<LegalPage docType="cookies" />} />
           </Route>
 
           {/* Clean Extensionless Admin Backoffice Route */}
@@ -81,15 +85,18 @@ export default function App() {
           <Route path="/payment.html" element={<LegacyRouteRedirect to="/checkout" />} />
           <Route path="/user.html" element={<LegacyRouteRedirect to="/account" />} />
           <Route path="/admin.html" element={<LegacyRouteRedirect to="/admin" />} />
+          <Route path="/privacy.html" element={<LegacyRouteRedirect to="/privacy-policy" />} />
+          <Route path="/cookies.html" element={<LegacyRouteRedirect to="/cookie-policy" />} />
 
           {/* Fallback to Home */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
 
-        {/* Global Overlays, Simulators, Toasts & Dialogs */}
+        {/* Global Overlays, Simulators, Cookie Consent, Toasts & Dialogs */}
         <GlobalModals />
         <SnapPaymentModal />
         <ShippingTrackerModal />
+        <CookieConsent />
       </StoreProvider>
     </BrowserRouter>
   );
