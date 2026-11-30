@@ -255,9 +255,7 @@ export default function ShippingTrackerModal() {
               <div className="tracker-route-card">
                 <div className="route-point">
                   <span>{t.tracker.originLabel}</span>
-                  <strong>
-                    <span className="kainea-brand">KAINÈA</span> Atelier, Jakarta
-                  </strong>
+                  <strong>KAINÈA Atelier, Jakarta</strong>
                 </div>
                 <div className="route-arrow">{tracking.courier} &rarr;</div>
                 <div className="route-point route-point-dest">

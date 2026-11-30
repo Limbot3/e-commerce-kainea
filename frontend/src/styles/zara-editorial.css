@@ -734,10 +734,24 @@ header.site-header.is-transparent .search-box:focus {
 }
 
 /* --------------------------------------------------------------------------
-   7. Natural Diffused Biconcave Muted-Brown Divider (Zero Visible Lines)
+   7. Crisp Blur-Free Biconcave Warm-Cream Subscribe Divider & Line Input
    -------------------------------------------------------------------------- */
+:root {
+  --cream-base: #f8f6f1;
+  --cream-btn-bg: #f6f3ee;
+  --cream-btn-hover: #eae4d8;
+  --cream-btn-border: #d8d0c3;
+  --cream-btn-border-hover: #a89f90;
+  --cream-btn-text: #1a1815;
+  --love-red: #d91e2a;
+}
+
+.heritage-section {
+  background: #ffffff;
+}
+
 footer {
-  background-color: transparent;
+  background-color: #ffffff;
   border-top: none;
   overflow-x: clip;
 }
@@ -747,35 +761,24 @@ footer {
   background-color: #ffffff;
 }
 
-.footer-newsletter.newsletter-concave-brown {
+.footer-newsletter.newsletter-concave-cream {
   position: relative;
-  overflow: visible;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0) 24%,
-    rgba(255, 255, 255, 0.72) 60%,
-    #ffffff 88%,
-    #ffffff 100%
-  );
-  margin-top: -28px;
-  padding: 74px 50px;
+  overflow: hidden;
+  background-color: #ffffff;
+  margin-top: 0;
+  padding: 56px 50px;
   border: none;
   box-shadow: none;
-  isolation: isolate;
 }
 
 .newsletter-biconcave-svg {
   position: absolute;
-  top: -12px;
-  bottom: -12px;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: calc(100% + 24px);
+  height: 100%;
   display: block;
   z-index: 1;
   pointer-events: none;
-  overflow: visible;
 }
 
 .footer-newsletter-inner.newsletter-concave-inner {
@@ -787,73 +790,82 @@ footer {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 18px 36px;
+  gap: 20px 44px;
   flex-wrap: wrap;
 }
 
 .newsletter-copy-compact {
-  max-width: 560px;
+  max-width: 540px;
 }
 
 .newsletter-copy-compact h4 {
   font-size: 13px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #f9f5f1;
-  margin-bottom: 3px;
-  line-height: 1.3;
+  color: #1a1815;
+  margin-bottom: 4px;
+  line-height: 1.35;
 }
 
 .newsletter-copy-compact p {
-  font-size: 11.5px;
-  color: rgba(249, 244, 238, 0.84);
-  line-height: 1.45;
+  font-size: 12px;
+  color: #666058;
+  line-height: 1.5;
 }
 
-.newsletter-form.newsletter-form-concave {
-  max-width: 360px;
+.newsletter-form.newsletter-form-cream {
+  max-width: 480px;
   width: 100%;
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
   background: transparent;
   border: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   padding: 0;
-  gap: 10px;
-  align-items: center;
 }
 
-.newsletter-form.newsletter-form-concave input {
-  background: rgba(36, 26, 20, 0.22);
+.newsletter-form.newsletter-form-cream input.newsletter-line-input {
+  flex: 1;
+  width: 100%;
+  font-size: 13px;
   border: none;
-  color: #f9f5f1;
-  padding: 9px 12px;
-  font-size: 11.5px;
-}
-
-.newsletter-form.newsletter-form-concave input::placeholder {
-  color: rgba(249, 244, 238, 0.72);
-}
-
-.newsletter-form.newsletter-form-concave input:focus {
+  border-bottom: 1px solid #c2bab0;
   outline: none;
-  background: rgba(36, 26, 20, 0.34);
+  padding: 6px 2px;
+  background: transparent;
+  color: #1a1815;
+  transition: border-color 0.3s ease;
 }
 
-.newsletter-form.newsletter-form-concave button {
-  background: rgba(34, 24, 18, 0.55);
-  color: #f9f5f1;
-  border: none;
-  font-size: 10.5px;
+.newsletter-form.newsletter-form-cream input.newsletter-line-input::placeholder {
+  color: #8a8278;
+}
+
+.newsletter-form.newsletter-form-cream input.newsletter-line-input:focus {
+  border-bottom-color: #1a1815;
+}
+
+.newsletter-form.newsletter-form-cream button {
+  background-color: #efe9de;
+  color: var(--cream-btn-text);
+  border: 1px solid var(--cream-btn-border);
+  font-size: 11px;
   font-weight: 500;
-  padding: 9px 18px;
-  letter-spacing: 1.4px;
-  transition: background 0.25s ease;
+  padding: 9px 22px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.newsletter-form.newsletter-form-concave button:hover {
-  background: rgba(28, 19, 14, 0.78);
-  color: #ffffff;
+.newsletter-form.newsletter-form-cream button:hover {
+  background-color: #e4ddd0;
+  border-color: var(--cream-btn-border-hover);
+  color: #000000;
 }
 
 /* --------------------------------------------------------------------------
@@ -1338,19 +1350,21 @@ footer {
 }
 
 @media (max-width: 640px) {
-  .footer-newsletter.newsletter-concave-brown {
-    margin-top: -14px;
-    padding: 66px 18px;
+  .footer-newsletter.newsletter-concave-cream {
+    padding: 46px 20px;
   }
-  .newsletter-form.newsletter-form-concave {
+  .newsletter-form.newsletter-form-cream {
     max-width: 100%;
-    background: transparent;
-    border: none;
-    padding: 0;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
-  .newsletter-form.newsletter-form-concave input {
-    background: rgba(36, 26, 20, 0.26);
-    border: none;
+  .newsletter-form.newsletter-form-cream input.newsletter-line-input {
+    width: 100%;
+    border-right: none;
+  }
+  .newsletter-form.newsletter-form-cream button {
     width: 100%;
   }
   .cookie-banner {
@@ -1378,5 +1392,147 @@ footer {
   }
   .legal-body {
     padding: 32px 20px 56px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Global Warm-Cream Button System & Red Active Wishlist Love State
+   -------------------------------------------------------------------------- */
+.btn,
+.btn-solid-full,
+.btn-outline-dark,
+.btn-outline-sm,
+.voucher-apply-btn,
+.btn-sm-dark,
+.btn-sm-outline,
+.snap-pay-primary-btn,
+.snap-copy-btn,
+.tracker-search-btn,
+.btn-admin-primary,
+.demo-fill-btn,
+.cookie-btn-solid,
+.cookie-btn-outline {
+  background-color: var(--cream-btn-bg);
+  color: var(--cream-btn-text);
+  border: 1px solid var(--cream-btn-border);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.btn:hover,
+.btn-solid-full:hover,
+.btn-outline-dark:hover,
+.btn-outline-sm:hover,
+.voucher-apply-btn:hover,
+.btn-sm-dark:hover,
+.btn-sm-outline:hover,
+.snap-pay-primary-btn:hover,
+.snap-copy-btn:hover,
+.tracker-search-btn:hover,
+.btn-admin-primary:hover,
+.demo-fill-btn:hover,
+.cookie-btn-solid:hover,
+.cookie-btn-outline:hover {
+  background-color: var(--cream-btn-hover);
+  color: #000000;
+  border-color: var(--cream-btn-border-hover);
+}
+
+.btn-solid-full:disabled,
+.btn-outline-dark:disabled,
+.snap-pay-primary-btn:disabled {
+  background-color: #efede8;
+  color: #9c968d;
+  border-color: #e4e0d8;
+  cursor: not-allowed;
+}
+
+/* Active Selection Pills & Tabs in Warm Cream */
+.size-btn:hover,
+.size-btn.active,
+.snap-tab.active,
+.snap-pill.active,
+.side-nav-btn.active,
+.choice-tile.active {
+  background-color: var(--cream-btn-bg);
+  color: var(--cream-btn-text);
+  border-color: #1a1815;
+  font-weight: 600;
+}
+
+/* Product Actions Quick-Add Bar */
+.product-actions {
+  background-color: rgba(248, 246, 241, 0.96);
+}
+
+/* Remove Blur Filters Across Headers & Overlays for Crisp Eye Comfort */
+header.site-header.is-solid,
+header.site-header.is-home.is-scrolled,
+.cookie-banner,
+.zara-left-backdrop,
+.snap-overlay,
+.tracker-overlay {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+header.site-header.is-solid,
+header.site-header.is-home.is-scrolled {
+  background-color: #ffffff;
+}
+
+/* Red Love / Wishlist Active State */
+.wishlist-icon-btn {
+  background: rgba(248, 246, 241, 0.92);
+  color: #1a1815;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wishlist-icon-btn:hover {
+  background: #ffffff;
+  color: var(--love-red);
+}
+
+.wishlist-icon-btn.is-loved {
+  background: #ffffff;
+  color: var(--love-red);
+  font-size: 16px;
+  animation: kaineaHeartPop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pdp-wishlist-btn .wishlist-heart-symbol {
+  display: inline-block;
+  font-size: 14px;
+  transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.pdp-wishlist-btn:hover .wishlist-heart-symbol {
+  color: var(--love-red);
+}
+
+.pdp-wishlist-btn.is-loved {
+  color: #1a1815;
+  font-weight: 500;
+}
+
+.pdp-wishlist-btn.is-loved .wishlist-heart-symbol {
+  color: var(--love-red);
+  animation: kaineaHeartPop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes kaineaHeartPop {
+  0% {
+    transform: scale(0.8);
+  }
+  55% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
   }
 }

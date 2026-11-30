@@ -17,65 +17,39 @@ export default function Footer() {
 
   return (
     <footer id="siteFooter">
-      {/* Natural Soft-Feathered Biconcave Muted-Brown Gradient Divider */}
-      <section className="footer-newsletter newsletter-concave-brown">
+      {/* Crisp Blur-Free Biconcave Warm-Cream Subscribe Divider */}
+      <section className="footer-newsletter newsletter-concave-cream">
         <svg
           className="newsletter-biconcave-svg"
-          viewBox="0 0 1440 320"
+          viewBox="0 0 1440 220"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="kaineaMutedHalo" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#8f7766" stopOpacity="0.34" />
-              <stop offset="50%" stopColor="#705949" stopOpacity="0.46" />
-              <stop offset="100%" stopColor="#967e6d" stopOpacity="0.34" />
+            <linearGradient id="kaineaCreamWave" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#f2ede4" />
+              <stop offset="50%" stopColor="#f8f6f1" />
+              <stop offset="100%" stopColor="#efe9de" />
             </linearGradient>
-
-            <linearGradient id="kaineaMutedBody" x1="0%" y1="15%" x2="100%" y2="85%">
-              <stop offset="0%" stopColor="#5d493c" stopOpacity="0.82" />
-              <stop offset="36%" stopColor="#4c3b30" stopOpacity="0.88" />
-              <stop offset="70%" stopColor="#6b5546" stopOpacity="0.80" />
-              <stop offset="100%" stopColor="#594639" stopOpacity="0.82" />
-            </linearGradient>
-
-            <filter id="kaineaMistOuter" x="-15%" y="-35%" width="130%" height="170%">
-              <feGaussianBlur stdDeviation="24" />
-            </filter>
-
-            <filter id="kaineaMistInner" x="-12%" y="-30%" width="124%" height="160%">
-              <feGaussianBlur stdDeviation="16" />
-            </filter>
           </defs>
 
-          {/* Diffused Outer Taupe-Brown Mist (No Hard Edge) */}
+          {/* Clean Sharp Biconcave Cream Curve (Zero Blur) */}
           <path
-            d="M -90,48 C 430,104 1010,104 1530,48 L 1530,272 C 1010,216 430,216 -90,272 Z"
-            fill="url(#kaineaMutedHalo)"
-            filter="url(#kaineaMistOuter)"
-          />
-
-          {/* Muted Warm Cocoa-Taupe Biconcave Gradient Body (Zero Stroke Lines) */}
-          <path
-            d="M -90,62 C 430,112 1010,112 1530,62 L 1530,258 C 1010,208 430,208 -90,258 Z"
-            fill="url(#kaineaMutedBody)"
-            filter="url(#kaineaMistInner)"
+            d="M 0,4 C 440,46 1000,46 1440,4 L 1440,216 C 1000,174 440,174 0,216 Z"
+            fill="url(#kaineaCreamWave)"
           />
         </svg>
 
         <div className="footer-newsletter-inner newsletter-concave-inner">
           <div className="newsletter-copy newsletter-copy-compact">
-            <h4>
-              <BrandText text={t.footer.newsletterTitle} />
-            </h4>
-            <p>
-              <BrandText text={t.footer.newsletterCopy} />
-            </p>
+            <h4>{t.footer.newsletterTitle}</h4>
+            <p>{t.footer.newsletterCopy}</p>
           </div>
 
-          <form className="newsletter-form newsletter-form-concave" onSubmit={handleNewsletter}>
+          <form className="newsletter-form newsletter-form-cream" onSubmit={handleNewsletter}>
             <input
               type="email"
+              className="newsletter-line-input"
               placeholder={t.footer.newsletterPlaceholder}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -147,9 +121,7 @@ export default function Footer() {
         <div className="footer-column">
           <h3>{t.footer.colAtelier}</h3>
           <ul className="footer-contact-list">
-            <li>
-              <span className="kainea-brand">KAINÈA</span> Flagship Atelier
-            </li>
+            <li>KAINÈA Flagship Atelier</li>
             <li>Jl. Kemang Raya No. 18, Jakarta Selatan</li>
             <li>{t.footer.atelierHours}</li>
             <li>

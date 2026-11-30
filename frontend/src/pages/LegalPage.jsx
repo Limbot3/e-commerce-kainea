@@ -121,9 +121,7 @@ export default function LegalPage({ docType = 'privacy' }) {
             <BrandText text={t.legal.contactCardCopy} />
           </p>
           <div className="legal-contact-meta">
-            <span>
-              <span className="kainea-brand">KAINÈA</span> Flagship Atelier — Jl. Kemang Raya No. 18, Jakarta Selatan
-            </span>
+            <span>KAINÈA Flagship Atelier — Jl. Kemang Raya No. 18, Jakarta Selatan</span>
             <a href="mailto:concierge@kainea.id">concierge@kainea.id</a>
           </div>
         </div>

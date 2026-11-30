@@ -238,10 +238,19 @@ export default function ProductDetailPage() {
 
               <button
                 type="button"
-                className="pdp-wishlist-btn"
+                className={`pdp-wishlist-btn ${isWishlisted(product.id) ? 'is-loved' : ''}`}
+                aria-pressed={isWishlisted(product.id)}
                 onClick={() => toggleWishlist(product)}
               >
-                {isWishlisted(product.id) ? t.pdp.wishSaved : t.pdp.wishSave}
+                <span className="wishlist-heart-symbol">
+                  {isWishlisted(product.id) ? '♥' : '♡'}
+                </span>{' '}
+                <span>
+                  {(isWishlisted(product.id) ? t.pdp.wishSaved : t.pdp.wishSave).replace(
+                    /^[♥♡]\s*/,
+                    ''
+                  )}
+                </span>
               </button>
 
               <div className="provenance-box">
@@ -270,26 +279,38 @@ export default function ProductDetailPage() {
               <p className="section-eyebrow">{t.pdp.relatedEyebrow}</p>
               <h2 className="section-title">{t.pdp.relatedTitle}</h2>
               <div className="products-grid">
-                {related.map((p) => (
-                  <article className="product-card" key={p.id}>
-                    <div className="product-img">
-                      <Link to={`/product/${encodeURIComponent(p.slug || p.id)}`}>
-                        <img
-                          src={resolveAssetUrl(p.image)}
-                          alt={p.name}
-                          loading="lazy"
-                        />
-                      </Link>
-                    </div>
-                    <div className="product-info">
-                      <span className="product-category-label">{p.originRegion}</span>
-                      <h3 className="product-name">
-                        <Link to={`/product/${encodeURIComponent(p.slug || p.id)}`}>{p.name}</Link>
-                      </h3>
-                      <p className="product-price">{formatIDR(p.price)}</p>
-                    </div>
-                  </article>
-                ))}
+                {related.map((p) => {
+                  const relWished = isWishlisted(p.id);
+                  return (
+                    <article className="product-card" key={p.id}>
+                      <div className="product-img">
+                        <button
+                          type="button"
+                          className={`wishlist-icon-btn ${relWished ? 'is-loved' : ''}`}
+                          aria-label={t.home.wishlistAria}
+                          aria-pressed={relWished}
+                          onClick={() => toggleWishlist(p)}
+                        >
+                          {relWished ? '♥' : '♡'}
+                        </button>
+                        <Link to={`/product/${encodeURIComponent(p.slug || p.id)}`}>
+                          <img
+                            src={resolveAssetUrl(p.image)}
+                            alt={p.name}
+                            loading="lazy"
+                          />
+                        </Link>
+                      </div>
+                      <div className="product-info">
+                        <span className="product-category-label">{p.originRegion}</span>
+                        <h3 className="product-name">
+                          <Link to={`/product/${encodeURIComponent(p.slug || p.id)}`}>{p.name}</Link>
+                        </h3>
+                        <p className="product-price">{formatIDR(p.price)}</p>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </section>
           )}

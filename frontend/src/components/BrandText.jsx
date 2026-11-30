@@ -1,29 +1,13 @@
 import React from 'react';
 
 export function renderBrandText(text) {
-  if (typeof text !== 'string' || !/kain[eè]a/i.test(text)) {
-    return text;
+  if (typeof text !== 'string') return text;
+  // Use Parisian font ONLY when KAINÈA appears standalone/independent,
+  // keeping the original font when KAINÈA is part of a sentence or paragraph.
+  if (/^kain[eè]a$/i.test(text.trim())) {
+    return <span className="kainea-brand">{text}</span>;
   }
-
-  const parts = text.split(/(KAINÈA|Kainea|KAINEA)/g);
-  if (parts.length === 1) return text;
-
-  return parts.map((part, idx) => {
-    if (part === 'KAINÈA' || part === 'Kainea' || part === 'KAINEA') {
-      const prev = parts[idx - 1] || '';
-      const next = parts[idx + 1] || '';
-      // Keep email domains (@kainea.id) and promo codes (KAINEA10) untouched
-      if (prev.endsWith('@') || next.startsWith('.') || /^\d/.test(next)) {
-        return part;
-      }
-      return (
-        <span key={idx} className="kainea-brand">
-          {part}
-        </span>
-      );
-    }
-    return part;
-  });
+  return text;
 }
 
 export default function BrandText({ text, children }) {

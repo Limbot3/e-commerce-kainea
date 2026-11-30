@@ -197,8 +197,9 @@ export default function HomePage() {
 
                       <button
                         type="button"
-                        className="wishlist-icon-btn"
+                        className={`wishlist-icon-btn ${wished ? 'is-loved' : ''}`}
                         aria-label={t.home.wishlistAria}
+                        aria-pressed={wished}
                         onClick={() => toggleWishlist(product)}
                       >
                         {wished ? '♥' : '♡'}
