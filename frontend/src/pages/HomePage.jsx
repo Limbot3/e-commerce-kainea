@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { API } from '../services/api';
 import { useStore } from '../context/StoreContext';
@@ -20,6 +20,20 @@ export default function HomePage() {
   const [rawProducts, setRawProducts] = useState([]);
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [fallbackMode, setFallbackMode] = useState(false);
+  const [heritageSlide, setHeritageSlide] = useState(0);
+  const [heritagePaused, setHeritagePaused] = useState(false);
+  const heritageTouchX = useRef(null);
+
+  const heritageSlides = t.home.heritageSlides || [];
+  const totalHeritageSlides = heritageSlides.length || 1;
+
+  useEffect(() => {
+    if (heritagePaused || totalHeritageSlides <= 1) return undefined;
+    const timer = setInterval(() => {
+      setHeritageSlide((prev) => (prev + 1) % totalHeritageSlides);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, [heritagePaused, totalHeritageSlides, heritageSlide]);
 
   useEffect(() => {
     document.title = t.pageTitles.home;
@@ -252,21 +266,103 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Minimalist Editorial Heritage Story */}
+      {/* Minimalist Editorial Heritage Story Carousel */}
       <section className="heritage-section" id="heritage">
         <div className="heritage-inner">
           <div className="heritage-media">
             <img src="/assets/images/ntt1.jpg" alt="KAINÈA Heritage Editorial" />
           </div>
-          <div className="heritage-copy">
+          <div
+            className="heritage-copy"
+            onMouseEnter={() => setHeritagePaused(true)}
+            onMouseLeave={() => setHeritagePaused(false)}
+          >
             <p className="section-eyebrow">{t.home.heritageEyebrow}</p>
             <h2>
               <BrandText text={t.home.heritageTitle} />
             </h2>
-            <p>
-              <BrandText text={t.home.heritageP1} />
-            </p>
-            <p>{t.home.heritageP2}</p>
+
+            <div
+              className="heritage-carousel-viewport"
+              onTouchStart={(e) => {
+                heritageTouchX.current = e.touches?.[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (heritageTouchX.current === null) return;
+                const endX = e.changedTouches?.[0]?.clientX ?? heritageTouchX.current;
+                const delta = heritageTouchX.current - endX;
+                if (Math.abs(delta) > 40) {
+                  setHeritageSlide((prev) =>
+                    delta > 0
+                      ? (prev + 1) % totalHeritageSlides
+                      : (prev - 1 + totalHeritageSlides) % totalHeritageSlides
+                  );
+                }
+                heritageTouchX.current = null;
+              }}
+            >
+              <div
+                className="heritage-carousel-track"
+                style={{ transform: `translateX(-${heritageSlide * 100}%)` }}
+              >
+                {heritageSlides.map((slideParagraphs, sIdx) => (
+                  <div
+                    className={`heritage-carousel-slide ${sIdx === heritageSlide ? 'is-active' : ''}`}
+                    key={sIdx}
+                    aria-hidden={sIdx !== heritageSlide}
+                  >
+                    {slideParagraphs.map((para, pIdx) => (
+                      <p key={pIdx}>{para}</p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="heritage-carousel-controls">
+              <div className="heritage-carousel-status">
+                <span className="heritage-carousel-counter">
+                  {String(heritageSlide + 1).padStart(2, '0')} /{' '}
+                  {String(totalHeritageSlides).padStart(2, '0')}
+                </span>
+                <div className="heritage-carousel-dots" role="tablist">
+                  {heritageSlides.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === heritageSlide}
+                      aria-label={t.home.heritageSlideAria(idx + 1)}
+                      className={`heritage-dot ${idx === heritageSlide ? 'active' : ''}`}
+                      onClick={() => setHeritageSlide(idx)}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="heritage-carousel-arrows">
+                <button
+                  type="button"
+                  className="heritage-nav-btn"
+                  aria-label={t.home.heritagePrevAria}
+                  onClick={() =>
+                    setHeritageSlide(
+                      (prev) => (prev - 1 + totalHeritageSlides) % totalHeritageSlides
+                    )
+                  }
+                >
+                  &larr;
+                </button>
+                <button
+                  type="button"
+                  className="heritage-nav-btn"
+                  aria-label={t.home.heritageNextAria}
+                  onClick={() => setHeritageSlide((prev) => (prev + 1) % totalHeritageSlides)}
+                >
+                  &rarr;
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>

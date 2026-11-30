@@ -81,10 +81,23 @@ export const TRANSLATIONS = {
       wishlistAria: 'Simpan ke Wishlist',
       heritageEyebrow: 'Atelier Nusantara',
       heritageTitle: 'Kriya di Balik KAINÈA',
-      heritageP1:
-        'Setiap helai tenun KAINÈA dikerjakan secara manual menggunakan Alat Tenun Bukan Mesin (ATBM) bersama komunitas perajin di Kupang, Flores Timur, Alor, Sikka, Rote, Sabu Raijua, hingga Sumba Timur.',
-      heritageP2:
-        'Siluet modern yang bersih dirancang untuk menonjolkan karakter tekstur benang pintal dan motif warisan budaya tanpa ornamen berlebihan.',
+      heritagePrevAria: 'Cerita sebelumnya',
+      heritageNextAria: 'Cerita berikutnya',
+      heritageSlideAria: (n) => `Buka cerita bagian ${n}`,
+      heritageSlides: [
+        [
+          'Kita hidup di zaman yang terbiasa memiliki segala sesuatu dengan tergesa. Padahal, ada hal-hal di dunia ini yang memang tidak lahir untuk selesai dalam semalam.',
+          'Sehelai tenun meminta sesuatu yang paling mahal dari hidup seorang manusia: potongan usianya. Berminggu-minggu ia tumbuh perlahan—ditemani bunyi kayu yang beradu pelan, dari pagi yang dingin sampai sore kembali redup.',
+        ],
+        [
+          'Di teras-teras rumah yang teduh, para ibu kami menenun tanpa banyak kata. Jari-jari mereka bergerak mengikuti ingatan yang diwariskan ibu mereka dulu—tahu kapan benang harus ditarik erat, dan kapan harus dibiarkan bernapas.',
+          'Ada punggung yang perlahan lelah dan mata yang menatap pola berjam-jam dalam sunyi. Kain ini bukan sekadar buatan tangan; ia menyimpan hangat tubuh dan ketekunan seorang ibu yang merawat kehidupan dari balik alat tenun kayu.',
+        ],
+        [
+          'Sebenarnya, kita tidak pernah benar-benar memiliki sehelai tenun. Kita hanya menjadi persinggahan berikutnya dari sebuah perjalanan panjang—dari Kupang, Flores Timur, Alor, Sikka, Rote, Sabu Raijua, hingga Sumba Timur.',
+          'Tren selalu datang dan cepat dilupakan, tapi sesuatu yang dibuat dengan cinta selalu tahu cara untuk tinggal. Saat kain ini menyentuh kulit Anda, ada hidup dan harapan para ibu penenun yang ikut Anda jaga agar tetap menyala.',
+        ],
+      ],
     },
     pdp: {
       bcHome: 'Beranda',
@@ -859,10 +872,23 @@ export const TRANSLATIONS = {
       wishlistAria: 'Save to Wishlist',
       heritageEyebrow: 'Nusantara Atelier',
       heritageTitle: 'The Craft Behind KAINÈA',
-      heritageP1:
-        'Every KAINÈA textile is handwoven on traditional non-mechanized looms (ATBM) alongside artisan communities across Kupang, East Flores, Alor, Sikka, Rote, Sabu Raijua, and East Sumba.',
-      heritageP2:
-        'Clean modern silhouettes are tailored to highlight hand-spun yarn textures and ancestral motifs without excess ornament.',
+      heritagePrevAria: 'Previous story',
+      heritageNextAria: 'Next story',
+      heritageSlideAria: (n) => `Go to story chapter ${n}`,
+      heritageSlides: [
+        [
+          'We live in an age accustomed to possessing everything in haste. Yet there are things in this world never meant to be finished overnight.',
+          'A single handwoven cloth asks for the most precious thing in a human life: a piece of one’s years. For weeks it grows unhurriedly—accompanied by the quiet rhythm of timber against timber, from cool mornings until dusk settles again.',
+        ],
+        [
+          'Beneath shaded verandas, our mothers weave with few words. Their fingers move by memories passed down from their own mothers before them—knowing when a thread must be drawn taut, and when it must be left to breathe.',
+          'There are backs that slowly tire and eyes that trace patterns for hours in silence. This cloth is more than handmade; it holds the warmth and quiet devotion of a mother nurturing life from behind a wooden loom.',
+        ],
+        [
+          'In truth, we never truly own a piece of handwoven tenun. We merely become the next resting place in a long journey—from Kupang, East Flores, Alor, Sikka, Rote, and Sabu Raijua to East Sumba.',
+          'Trends arrive and are quickly forgotten, yet anything made with love always knows how to stay. When this cloth touches your skin, you help keep alive the lives and hopes of the weaving mothers.',
+        ],
+      ],
     },
     pdp: {
       bcHome: 'Home',
