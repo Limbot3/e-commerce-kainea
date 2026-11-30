@@ -17,16 +17,10 @@ export default function Footer() {
 
   return (
     <footer id="siteFooter">
-      {/* Subscribe Section with Concave Warm Brown Horizon Gradient */}
+      {/* Compact Minimalist Subscribe Divider with Concave Brown Horizon */}
       <section className="footer-newsletter newsletter-concave-brown">
-        <div className="newsletter-top-cap" aria-hidden="true" />
-        <div className="newsletter-dome-top" aria-hidden="true" />
-        <div className="newsletter-horizon-beam" aria-hidden="true" />
-        <div className="newsletter-dome-bottom" aria-hidden="true" />
-        <div className="newsletter-bottom-cap" aria-hidden="true" />
-
         <div className="footer-newsletter-inner newsletter-concave-inner">
-          <div className="newsletter-copy newsletter-copy-centered">
+          <div className="newsletter-copy newsletter-copy-compact">
             <h4>
               <BrandText text={t.footer.newsletterTitle} />
             </h4>
@@ -45,16 +39,6 @@ export default function Footer() {
             />
             <button type="submit">{t.footer.newsletterBtn}</button>
           </form>
-        </div>
-
-        <div className="newsletter-concave-stage" aria-hidden="true">
-          <div className="newsletter-bottom-pill-row">
-            <span className="newsletter-pill-line newsletter-pill-line-left" />
-            <span className="newsletter-bottom-pill">
-              <BrandText text={t.footer.horizonBadge} />
-            </span>
-            <span className="newsletter-pill-line newsletter-pill-line-right" />
-          </div>
         </div>
       </section>
 

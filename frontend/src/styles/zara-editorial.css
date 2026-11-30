@@ -734,7 +734,7 @@ header.site-header.is-transparent .search-box:focus {
 }
 
 /* --------------------------------------------------------------------------
-   7. Concave Warm-Brown Horizon Gradient Subscribe Section
+   7. Compact Minimalist Concave Brown Horizon Divider (Subscribe Strip)
    -------------------------------------------------------------------------- */
 footer {
   border-top: none;
@@ -743,149 +743,99 @@ footer {
 .footer-newsletter.newsletter-concave-brown {
   position: relative;
   overflow: hidden;
-  background-color: #fffdf8;
-  padding: 0;
-  border-bottom: 1px solid #e9e2da;
+  background-color: #fffdf9;
+  padding: 24px 50px 42px;
+  border-bottom: 1px solid #ece5dd;
   isolation: isolate;
 }
 
-.newsletter-top-cap {
+.footer-newsletter.newsletter-concave-brown::before {
+  content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 165px;
-  background: #120a06;
+  inset: 0;
+  background: radial-gradient(
+    80% 85% at 50% 0%,
+    #140b06 0%,
+    #23140b 54%,
+    #4c2d19 74%,
+    #8d5c38 88%,
+    #cfa682 95%,
+    rgba(255, 253, 249, 0) 100%
+  );
   z-index: 1;
   pointer-events: none;
 }
 
-.newsletter-dome-top {
+.footer-newsletter.newsletter-concave-brown::after {
+  content: '';
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  top: -115px;
-  width: 126%;
-  min-width: 960px;
-  height: 445px;
-  border-radius: 50%;
+  inset: 0;
   background: radial-gradient(
-    50% 52% at 50% 42%,
-    #120a06 0%,
-    #1b1008 49%,
-    #3d2313 69%,
-    #7b4b2a 83%,
-    #c6966c 93%,
-    rgba(255, 253, 248, 0) 100%
+    80% 38% at 50% 108%,
+    #140b06 0%,
+    #28170d 46%,
+    #5b361f 70%,
+    #9d6b45 86%,
+    #d6b18f 95%,
+    rgba(255, 253, 249, 0) 100%
   );
-  filter: blur(22px);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.newsletter-horizon-beam {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 54%;
-  height: 110px;
-  background: radial-gradient(
-    58% 48px at 50% 50%,
-    #ffffff 0%,
-    rgba(255, 251, 244, 0.96) 52%,
-    rgba(245, 226, 204, 0.35) 82%,
-    rgba(255, 253, 248, 0) 100%
-  );
-  z-index: 2;
-  pointer-events: none;
-}
-
-.newsletter-dome-bottom {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: -155px;
-  width: 126%;
-  min-width: 960px;
-  height: 380px;
-  border-radius: 50%;
-  background: radial-gradient(
-    50% 52% at 50% 58%,
-    #120a06 0%,
-    #1b1008 47%,
-    #3d2313 68%,
-    #7b4b2a 82%,
-    #c6966c 92%,
-    rgba(255, 253, 248, 0) 100%
-  );
-  filter: blur(22px);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.newsletter-bottom-cap {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 54px;
-  background: linear-gradient(180deg, rgba(18, 10, 6, 0) 0%, #120a06 100%);
   z-index: 1;
   pointer-events: none;
 }
 
 .footer-newsletter-inner.newsletter-concave-inner {
   position: relative;
-  z-index: 4;
-  max-width: 760px;
+  z-index: 3;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 68px 28px 24px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  gap: 22px;
-  text-align: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  flex-wrap: wrap;
 }
 
-.newsletter-copy-centered h4 {
-  font-size: clamp(22px, 3.2vw, 34px);
-  font-weight: 300;
-  letter-spacing: 2.5px;
+.newsletter-copy-compact {
+  max-width: 560px;
+}
+
+.newsletter-copy-compact h4 {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 2px;
   text-transform: uppercase;
   color: #fffcf8;
-  margin-bottom: 10px;
-  line-height: 1.25;
+  margin-bottom: 3px;
+  line-height: 1.3;
 }
 
-.newsletter-copy-centered p {
-  font-size: 13.5px;
-  color: rgba(255, 244, 232, 0.76);
-  max-width: 540px;
-  margin: 0 auto;
-  line-height: 1.65;
+.newsletter-copy-compact p {
+  font-size: 11.5px;
+  color: rgba(255, 244, 232, 0.78);
+  line-height: 1.45;
 }
 
 .newsletter-form.newsletter-form-concave {
-  max-width: 470px;
+  max-width: 360px;
   width: 100%;
-  background: rgba(255, 250, 244, 0.08);
-  border: 1px solid rgba(255, 236, 214, 0.28);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: 4px;
+  background: rgba(25, 14, 8, 0.42);
+  border: 1px solid rgba(255, 238, 220, 0.34);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 2px;
 }
 
 .newsletter-form.newsletter-form-concave input {
   background: transparent;
   border: none;
   color: #ffffff;
-  padding: 11px 14px;
-  font-size: 12.5px;
+  padding: 8px 12px;
+  font-size: 11.5px;
 }
 
 .newsletter-form.newsletter-form-concave input::placeholder {
-  color: rgba(255, 240, 224, 0.62);
+  color: rgba(255, 240, 224, 0.68);
 }
 
 .newsletter-form.newsletter-form-concave input:focus {
@@ -896,76 +846,16 @@ footer {
   background: #f8efe4;
   color: #1a0f08;
   border: 1px solid #f8efe4;
+  font-size: 10.5px;
   font-weight: 600;
-  padding: 11px 24px;
-  letter-spacing: 1.6px;
+  padding: 8px 16px;
+  letter-spacing: 1.4px;
   transition: background 0.25s ease, color 0.25s ease;
 }
 
 .newsletter-form.newsletter-form-concave button:hover {
   background: #ffffff;
   color: #000000;
-}
-
-.newsletter-concave-stage {
-  position: relative;
-  z-index: 4;
-  height: 215px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 22px;
-}
-
-.newsletter-bottom-pill-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.newsletter-pill-line {
-  width: 78px;
-  height: 1px;
-  position: relative;
-}
-
-.newsletter-pill-line-left {
-  background: linear-gradient(90deg, rgba(255, 238, 220, 0) 0%, rgba(255, 238, 220, 0.55) 100%);
-}
-
-.newsletter-pill-line-right {
-  background: linear-gradient(90deg, rgba(255, 238, 220, 0.55) 0%, rgba(255, 238, 220, 0) 100%);
-}
-
-.newsletter-pill-line-left::after,
-.newsletter-pill-line-right::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #f5e2cc;
-  transform: translateY(-50%);
-}
-
-.newsletter-pill-line-left::after {
-  right: 0;
-}
-
-.newsletter-pill-line-right::before {
-  left: 0;
-}
-
-.newsletter-bottom-pill {
-  padding: 6px 18px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 235, 214, 0.26);
-  background: rgba(20, 11, 6, 0.72);
-  color: rgba(255, 244, 232, 0.88);
-  font-size: 10.5px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
 }
 
 /* --------------------------------------------------------------------------
@@ -1450,24 +1340,19 @@ footer {
 }
 
 @media (max-width: 640px) {
-  .footer-newsletter-inner.newsletter-concave-inner {
-    padding: 52px 18px 20px;
+  .footer-newsletter.newsletter-concave-brown {
+    padding: 20px 18px 34px;
   }
   .newsletter-form.newsletter-form-concave {
+    max-width: 100%;
     background: transparent;
     border: none;
     padding: 0;
   }
   .newsletter-form.newsletter-form-concave input {
-    background: rgba(255, 250, 244, 0.1);
-    border: 1px solid rgba(255, 236, 214, 0.32);
+    background: rgba(25, 14, 8, 0.48);
+    border: 1px solid rgba(255, 236, 214, 0.36);
     width: 100%;
-  }
-  .newsletter-concave-stage {
-    height: 185px;
-  }
-  .newsletter-pill-line {
-    width: 44px;
   }
   .cookie-banner {
     left: 12px;
