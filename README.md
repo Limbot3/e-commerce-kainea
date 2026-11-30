@@ -251,13 +251,16 @@ Buka peramban di **`http://localhost:3000`** — seluruh navigasi berjalan sebag
 
 ---
 
-## Panduan Hosting Portofolio (Gratis Cloud & cPanel Domain Pribadi)
+## Panduan Hosting Portofolio (100% Gratis Tanpa Kartu di Vercel & cPanel Domain Pribadi)
 
 Proyek ini telah dikonfigurasi siap pakai untuk **dua skema hosting sekaligus**:
-1. **Hosting Cloud Gratis (Backup Portofolio — Render + Vercel)**: Menggunakan cetak biru [`render.yaml`](render.yaml) untuk Backend API Node.js (SQLite auto-seed) dan [`frontend/vercel.json`](frontend/vercel.json) untuk Frontend React SPA.
-2. **Hosting cPanel dengan Domain Sendiri (`Phusion Passenger + MySQL`)**: Mendukung mode satu domain (`SERVE_FRONTEND_DIST=true`) maupun mode terpisah (`public_html/.htaccess` + subdomain `api.domainanda.com`).
+1. **Hosting Cloud 100% Gratis Tanpa Kartu Kredit (Full-Stack di Vercel Hobby)**:
+   - Melalui [`vercel.json`](vercel.json) dan *Serverless Function* [`api/index.js`](api/index.js), **Frontend React SPA sekaligus Backend Express REST API + SQLite Auto-Seed** berjalan bersama dalam **satu proyek Vercel gratis** tanpa memerlukan Render atau kartu kredit.
+   - Cukup buka [vercel.com/new](https://vercel.com/new), *Import* repositori `Limbot3/e-commerce-kainea`, biarkan **Root Directory = `./`**, lalu klik **Deploy**.
+2. **Hosting cPanel dengan Domain Sendiri (`Phusion Passenger + SQLite/MySQL` atau `public_html`)**:
+   - Mendukung mode satu domain penuh via **Setup Node.js App** (`SERVE_FRONTEND_DIST=true`) maupun mode statis `public_html/.htaccess`.
 
-> Panduan langkah demi langkah kedua skema *deployment* tersedia lengkap di **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+> Panduan teknis lengkap arsitektur tersedia di **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
 ---
 

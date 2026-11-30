@@ -10,6 +10,8 @@
   RewriteRule ^payment\.html$ /checkout [R=301,L]
   RewriteRule ^user\.html$ /account [R=301,L]
   RewriteRule ^admin\.html$ /admin [R=301,L]
+  RewriteRule ^privacy\.html$ /privacy-policy [R=301,L]
+  RewriteRule ^cookies\.html$ /cookie-policy [R=301,L]
 
   # Serve existing static assets directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
