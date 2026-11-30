@@ -406,16 +406,6 @@ export default function GlobalModals() {
                 >
                   {t.modals.demoCustomer}
                 </button>
-                <button
-                  type="button"
-                  className="demo-fill-btn"
-                  onClick={() => {
-                    setLoginEmail('admin@kainea.id');
-                    setLoginPassword('Admin123!');
-                  }}
-                >
-                  {t.modals.demoAdmin}
-                </button>
               </div>
             </div>
 
