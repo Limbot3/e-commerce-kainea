@@ -4,6 +4,7 @@ import { API } from '../services/api';
 import { useStore } from '../context/StoreContext';
 import { formatIDR, resolveAssetUrl } from '../config/constants';
 import { localizeCategory, localizeProduct } from '../i18n/translations';
+import { ZaraProductGridSkeleton } from '../components/ZaraLoader';
 
 export default function HomePage() {
   const location = useLocation();
@@ -16,6 +17,7 @@ export default function HomePage() {
   const [sort, setSort] = useState('featured');
   const [rawCategories, setRawCategories] = useState([]);
   const [rawProducts, setRawProducts] = useState([]);
+  const [catalogLoading, setCatalogLoading] = useState(true);
   const [fallbackMode, setFallbackMode] = useState(false);
 
   useEffect(() => {
@@ -28,6 +30,7 @@ export default function HomePage() {
 
   useEffect(() => {
     let active = true;
+    setCatalogLoading(true);
     API.catalog
       .getProducts({
         category: activeCategory,
@@ -38,6 +41,7 @@ export default function HomePage() {
         if (!active) return;
         setRawProducts(data);
         setFallbackMode(API.isFallbackMode());
+        setCatalogLoading(false);
       });
     return () => {
       active = false;
@@ -73,8 +77,8 @@ export default function HomePage() {
 
   return (
     <main>
-      {/* Clean Monochrome Zara-Style Hero */}
-      <section className="hero">
+      {/* Full-Bleed 100vh Zara Editorial Hero behind Transparent Header */}
+      <section className="hero hero-fullbleed">
         <img src="/assets/images/2.jpg" alt="KAINÈA Cover" />
         <div className="hero-content">
           <h1>KAINÈA</h1>
@@ -164,8 +168,11 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="products-grid">
-            {products.length === 0 ? (
+          {catalogLoading ? (
+            <ZaraProductGridSkeleton count={8} />
+          ) : (
+            <div className="products-grid">
+              {products.length === 0 ? (
               <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '56px 20px' }}>
                 <p style={{ color: '#666', marginBottom: 18 }}>{t.home.noProducts}</p>
                 <button
@@ -236,9 +243,10 @@ export default function HomePage() {
                     </div>
                   </article>
                 );
-              })
-            )}
-          </div>
+                })
+              )}
+            </div>
+          )}
         </div>
       </section>
 

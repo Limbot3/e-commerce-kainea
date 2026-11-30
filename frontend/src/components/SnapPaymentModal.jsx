@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useStore } from '../context/StoreContext';
 import { API, createIdempotencyKey } from '../services/api';
 import { formatIDR } from '../config/constants';
+import ZaraCloseButton from './ZaraCloseButton';
 
 function formatFallbackVa(prefix, orderId, phone) {
   const cleanPhone = String(phone || '0812345678')
@@ -328,15 +329,13 @@ export default function SnapPaymentModal() {
               {t.snap.orderNo} {session.order.orderNumber}
             </div>
           </div>
-          <button
-            type="button"
-            className="snap-close"
+          <ZaraCloseButton
+            size={18}
+            variant="light"
             onClick={handleClose}
+            ariaLabel={t.snap.closeTitle}
             title={t.snap.closeTitle}
-            aria-label={t.snap.closeTitle}
-          >
-            &times;
-          </button>
+          />
         </div>
 
         <div className="snap-timer-bar">

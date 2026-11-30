@@ -1,0 +1,509 @@
+/* ==========================================================================
+   KAINÈA — Modern Zara Editorial Motion, Transparent Header, Loader & X Icon
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Transparent-to-White Editorial Header & Full-Bleed 100vh Hero
+   -------------------------------------------------------------------------- */
+header.site-header {
+  width: 100%;
+  z-index: 1000;
+  transition:
+    background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    backdrop-filter 0.45s ease;
+}
+
+header.site-header.is-solid {
+  position: sticky;
+  top: 0;
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.05);
+}
+
+header.site-header.is-home {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+header.site-header.is-home.is-transparent {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.22) 62%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+header.site-header.is-home.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.06);
+}
+
+header.site-header .top-bar,
+header.site-header nav.main-nav {
+  background: transparent;
+  transition:
+    border-color 0.4s ease,
+    padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+header.site-header .logo img {
+  transition:
+    filter 0.4s ease,
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.35s ease;
+}
+
+/* Transparent Hero State: Crisp White Logo, Links, Search & Text */
+header.site-header.is-transparent .top-bar {
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+
+header.site-header.is-transparent .logo img {
+  filter: brightness(0) invert(1);
+}
+
+header.site-header.is-transparent .search-box {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.52);
+}
+
+header.site-header.is-transparent .search-box::placeholder {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+header.site-header.is-transparent .search-box:focus {
+  border-bottom-color: #ffffff;
+}
+
+header.site-header.is-transparent .action-link,
+header.site-header.is-transparent .action-btn {
+  color: #ffffff;
+}
+
+header.site-header.is-transparent .action-link:hover,
+header.site-header.is-transparent .action-btn:hover {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+header.site-header.is-transparent .action-muted {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+header.site-header.is-transparent .nav-links li a {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+header.site-header.is-transparent .nav-links li a:hover,
+header.site-header.is-transparent .nav-links li a.active {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* Full-Viewport Edge-to-Edge Editorial Hero */
+.hero.hero-fullbleed {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 560px;
+  max-height: none;
+}
+
+.hero.hero-fullbleed img {
+  opacity: 0.76;
+  transform: scale(1.02);
+  animation: zaraHeroSubtleZoom 14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero.hero-fullbleed::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.42) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero.hero-fullbleed .hero-content {
+  padding-top: 84px;
+  animation: zaraEditorialFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes zaraHeroSubtleZoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes zaraEditorialFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Minimalist Boxless Language Switcher (`ID / EN`)
+   -------------------------------------------------------------------------- */
+.lang-text-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.lang-text-btn {
+  background: none;
+  border: none;
+  padding: 0 0 2px;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #000000;
+  opacity: 0.42;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    opacity 0.28s ease,
+    color 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.lang-text-btn:hover {
+  opacity: 0.82;
+}
+
+.lang-text-btn.active {
+  opacity: 1;
+  font-weight: 500;
+  border-bottom-color: currentColor;
+}
+
+.lang-text-sep {
+  font-size: 11px;
+  font-weight: 300;
+  color: #000000;
+  opacity: 0.32;
+  user-select: none;
+  transition: color 0.28s ease;
+}
+
+header.site-header.is-transparent .lang-text-btn,
+header.site-header.is-transparent .lang-text-sep {
+  color: #ffffff;
+}
+
+/* Clear Search `X` inside Search Container */
+.search-clear-x {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.search-box {
+  padding-right: 26px;
+}
+
+/* Hide native webkit search cancel icon so our Zara X handles it cleanly */
+.search-box::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Zara Signature Architectural `X` Close Button & 90° Spin Animation
+   -------------------------------------------------------------------------- */
+.zara-x-btn {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #000000;
+  line-height: 0;
+  transition: opacity 0.25s ease;
+}
+
+.zara-x-btn.zara-x-light {
+  color: #ffffff;
+}
+
+.zara-x-btn.close-modal-pos {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+}
+
+.zara-x-icon {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zara-x-btn:hover .zara-x-icon {
+  transform: rotate(90deg);
+}
+
+.zara-x-btn:active .zara-x-icon {
+  transform: rotate(90deg) scale(0.88);
+}
+
+.zara-x-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform-origin: center;
+}
+
+.zara-x-line-a {
+  transform: translateY(-50%) rotate(45deg);
+  animation: zaraScissorA 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zara-x-line-b {
+  transform: translateY(-50%) rotate(-45deg);
+  animation: zaraScissorB 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes zaraScissorA {
+  from {
+    transform: translateY(-50%) rotate(0deg) scaleX(0.35);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-50%) rotate(45deg) scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes zaraScissorB {
+  from {
+    transform: translateY(-50%) rotate(0deg) scaleX(0.35);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-50%) rotate(-45deg) scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* Smooth Zara Modal & Slide-Over Drawer Physics */
+.cart-drawer {
+  transition: right 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal.active .modal-content,
+.snap-overlay.active .snap-widget,
+.tracker-overlay.active .tracker-modal {
+  animation: zaraModalReveal 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes zaraModalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Zara Editorial Splash Veil, Hairline Progress & Skeletons
+   -------------------------------------------------------------------------- */
+.zara-splash-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 0.5s cubic-bezier(0.76, 0, 0.24, 1),
+    transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.zara-splash-veil.is-exiting {
+  opacity: 0;
+  transform: translateY(-3%);
+  pointer-events: none;
+}
+
+.zara-splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.zara-splash-wordmark {
+  font-size: clamp(22px, 3.5vw, 32px);
+  font-weight: 300;
+  letter-spacing: 10px;
+  padding-left: 10px;
+  color: #000000;
+  text-transform: uppercase;
+}
+
+.zara-hairline-track {
+  position: relative;
+  width: 140px;
+  height: 1px;
+  background-color: #e6e6e6;
+  overflow: hidden;
+}
+
+.zara-hairline-runner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46%;
+  height: 100%;
+  background-color: #000000;
+  animation: zaraHairlineGlide 1.05s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes zaraHairlineGlide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(230%);
+  }
+}
+
+/* Top Route Hairline Progress */
+.zara-top-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  z-index: 8000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.zara-top-progress.is-active {
+  opacity: 1;
+}
+
+.zara-top-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  transform-origin: left;
+  animation: zaraTopSweep 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes zaraTopSweep {
+  0% {
+    transform: scaleX(0);
+  }
+  75% {
+    transform: scaleX(0.88);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Inline Zara Section Loader */
+.zara-inline-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 64px 20px;
+}
+
+.zara-inline-loader-text {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+/* Product Grid Skeleton Shimmer */
+.zara-skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zara-skeleton-media {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(90deg, #f3f3f3 25%, #eaeaea 50%, #f3f3f3 75%);
+  background-size: 200% 100%;
+  animation: zaraShimmer 1.35s ease-in-out infinite;
+}
+
+.zara-skeleton-line {
+  height: 11px;
+  background: linear-gradient(90deg, #f3f3f3 25%, #eaeaea 50%, #f3f3f3 75%);
+  background-size: 200% 100%;
+  animation: zaraShimmer 1.35s ease-in-out infinite;
+}
+
+.zara-skeleton-w70 {
+  width: 72%;
+}
+
+.zara-skeleton-w40 {
+  width: 42%;
+}
+
+@keyframes zaraShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .zara-x-btn.close-modal-pos {
+    top: 10px;
+    right: 10px;
+  }
+  .hero.hero-fullbleed {
+    min-height: 500px;
+  }
+  .hero.hero-fullbleed .hero-content {
+    padding-top: 112px;
+  }
+}

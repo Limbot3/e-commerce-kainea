@@ -3,6 +3,8 @@ import { useStore } from '../context/StoreContext';
 import { API } from '../services/api';
 import { formatDateTimeID } from '../config/constants';
 import { localizeTrackingData } from '../i18n/translations';
+import ZaraCloseButton from './ZaraCloseButton';
+import { ZaraInlineLoader } from './ZaraLoader';
 
 export default function ShippingTrackerModal() {
   const { lang, t, trackerState, closeTracker, isAuthenticated, showToast } = useStore();
@@ -160,14 +162,7 @@ export default function ShippingTrackerModal() {
       >
         <div className="tracker-head">
           <h3>{t.tracker.headerTitle}</h3>
-          <button
-            type="button"
-            className="tracker-close-btn"
-            onClick={closeTracker}
-            aria-label="Close"
-          >
-            &times;
-          </button>
+          <ZaraCloseButton size={18} variant="light" onClick={closeTracker} ariaLabel="Close" />
         </div>
 
         <div className="tracker-search-bar">
@@ -238,9 +233,7 @@ export default function ShippingTrackerModal() {
 
         <div className="tracker-body">
           {loading ? (
-            <p style={{ textAlign: 'center', padding: 32, color: '#666' }}>
-              {t.tracker.searching}
-            </p>
+            <ZaraInlineLoader label={t.tracker.searching} />
           ) : errorMsg ? (
             <div
               style={{

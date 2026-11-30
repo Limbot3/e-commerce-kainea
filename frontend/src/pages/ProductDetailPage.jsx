@@ -4,6 +4,7 @@ import { API } from '../services/api';
 import { useStore } from '../context/StoreContext';
 import { formatIDR, resolveAssetUrl } from '../config/constants';
 import { localizeProduct } from '../i18n/translations';
+import { ZaraInlineLoader } from '../components/ZaraLoader';
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
@@ -116,7 +117,7 @@ export default function ProductDetailPage() {
       </nav>
 
       {loading ? (
-        <div className="pdp-loading">{t.pdp.loading}</div>
+        <ZaraInlineLoader label={t.pdp.loading} />
       ) : errorMsg || !product ? (
         <div style={{ textAlign: 'center', padding: '64px 20px' }}>
           <h2 style={{ fontWeight: 400, marginBottom: 12 }}>{t.pdp.notFoundTitle}</h2>

@@ -3,6 +3,8 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { API, createIdempotencyKey } from '../services/api';
 import { useStore } from '../context/StoreContext';
 import { formatIDR, formatDateID, resolveAssetUrl } from '../config/constants';
+import ZaraCloseButton from '../components/ZaraCloseButton';
+import { ZaraInlineLoader } from '../components/ZaraLoader';
 
 function statusClass(status) {
   return `status-${String(status || '').toLowerCase()}`;
@@ -234,7 +236,7 @@ export default function AccountPage() {
 
             <div>
               {ordersLoading ? (
-                <p>{t.account.loadingOrders}</p>
+                <ZaraInlineLoader label={t.account.loadingOrders} />
               ) : ordersError ? (
                 <p style={{ color: 'var(--danger)' }}>{ordersError}</p>
               ) : orders.length === 0 ? (
@@ -479,13 +481,11 @@ export default function AccountPage() {
           }}
         >
           <div className="modal-content modal-wide">
-            <button
-              type="button"
-              className="close-modal"
+            <ZaraCloseButton
+              size={18}
+              className="close-modal-pos"
               onClick={() => setInvoiceOrder(null)}
-            >
-              &times;
-            </button>
+            />
             <div>
               <p className="section-eyebrow">{t.account.invoiceEyebrow}</p>
               <h2 className="modal-heading" style={{ marginBottom: 4 }}>

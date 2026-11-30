@@ -14,6 +14,7 @@ import Footer from './components/Footer';
 import GlobalModals from './components/GlobalModals';
 import SnapPaymentModal from './components/SnapPaymentModal';
 import ShippingTrackerModal from './components/ShippingTrackerModal';
+import { ZaraInitialLoader, ZaraRouteProgress } from './components/ZaraLoader';
 import HomePage from './pages/HomePage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import CartPage from './pages/CartPage';
@@ -41,9 +42,6 @@ function StorefrontLayout() {
   );
 }
 
-/**
- * Strips legacy `.html` paths while preserving query string and hash.
- */
 function LegacyRouteRedirect({ to }) {
   const { search, hash } = useLocation();
   return <Navigate to={`${to}${search}${hash}`} replace />;
@@ -59,6 +57,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <StoreProvider>
+        <ZaraInitialLoader />
+        <ZaraRouteProgress />
         <ScrollRestoration />
         <Routes>
           {/* Clean Extensionless Storefront Routes */}

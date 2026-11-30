@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { API } from '../services/api';
 import { formatIDR, resolveAssetUrl } from '../config/constants';
+import ZaraCloseButton from './ZaraCloseButton';
+import { ZaraInlineLoader } from './ZaraLoader';
 
 export default function GlobalModals() {
   const navigate = useNavigate();
@@ -225,14 +227,7 @@ export default function GlobalModals() {
       >
         <div className="drawer-header">
           <h3>{t.modals.drawerTitle}</h3>
-          <button
-            type="button"
-            className="close-icon-btn"
-            onClick={handleCloseMiniCartX}
-            aria-label="Close"
-          >
-            &times;
-          </button>
+          <ZaraCloseButton size={18} onClick={handleCloseMiniCartX} ariaLabel="Close" />
         </div>
         <div className="drawer-body">
           {cartTotals.items.length === 0 ? (
@@ -337,17 +332,15 @@ export default function GlobalModals() {
         }}
       >
         <div className="modal-content modal-wide">
-          <button
-            type="button"
-            className="close-modal"
+          <ZaraCloseButton
+            size={18}
+            className="close-modal-pos"
             onClick={() => setWishlistOpen(false)}
-          >
-            &times;
-          </button>
+          />
           <h2 className="modal-heading">{t.modals.wishlistTitle}</h2>
           <div className="wishlist-list">
             {wishlistLoading ? (
-              <p className="empty-state-text">{t.modals.loading}</p>
+              <ZaraInlineLoader label={t.modals.loading} />
             ) : wishlistProducts.length === 0 ? (
               <p className="empty-state-text">{t.modals.wishlistEmpty}</p>
             ) : (
@@ -395,9 +388,7 @@ export default function GlobalModals() {
         }}
       >
         <div className="modal-content">
-          <button type="button" className="close-modal" onClick={closeAuthModal}>
-            &times;
-          </button>
+          <ZaraCloseButton size={18} className="close-modal-pos" onClick={closeAuthModal} />
           <form className="auth-form" onSubmit={handleLoginSubmit}>
             <h2 className="modal-heading">{t.modals.loginTitle}</h2>
 
@@ -474,9 +465,7 @@ export default function GlobalModals() {
         }}
       >
         <div className="modal-content">
-          <button type="button" className="close-modal" onClick={closeAuthModal}>
-            &times;
-          </button>
+          <ZaraCloseButton size={18} className="close-modal-pos" onClick={closeAuthModal} />
           <form className="auth-form" onSubmit={handleRegisterSubmit}>
             <h2 className="modal-heading">{t.modals.registerTitle}</h2>
             <div className="form-group">
@@ -552,13 +541,11 @@ export default function GlobalModals() {
       {/* Exit-Intent & Abandonment Retention Psychology Modal */}
       <div className={`modal ${retentionModal.open ? 'active' : ''}`}>
         <div className="modal-content retention-modal-box">
-          <button
-            type="button"
-            className="close-modal"
+          <ZaraCloseButton
+            size={18}
+            className="close-modal-pos"
             onClick={handleDeclineRetentionPromo}
-          >
-            &times;
-          </button>
+          />
           <div className="retention-eyebrow">
             {t.modals.retEyebrowPrefix}{' '}
             <span>
@@ -635,14 +622,11 @@ export default function GlobalModals() {
               <strong className="toast-title">{toast.meta.title}</strong>
               <span className="toast-msg">{toast.message}</span>
             </div>
-            <button
-              type="button"
-              className="toast-close"
+            <ZaraCloseButton
+              size={14}
               onClick={() => dismissToast(toast.id)}
-              aria-label={t.modals.closeNotificationAria}
-            >
-              &times;
-            </button>
+              ariaLabel={t.modals.closeNotificationAria}
+            />
             <span
               className="toast-progress"
               style={{ animationDuration: `${toast.duration}ms` }}

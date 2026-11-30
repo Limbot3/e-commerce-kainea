@@ -9,6 +9,7 @@ import './styles/payment.css';
 import './styles/user.css';
 import './styles/admin.css';
 import './styles/simulators.css';
+import './styles/zara-editorial.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

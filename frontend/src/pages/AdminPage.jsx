@@ -4,6 +4,7 @@ import { API, createIdempotencyKey } from '../services/api';
 import { useStore } from '../context/StoreContext';
 import { formatIDR, formatDateID, resolveAssetUrl } from '../config/constants';
 import { localizeProduct, localizeVoucher } from '../i18n/translations';
+import ZaraCloseButton from '../components/ZaraCloseButton';
 
 const EMPTY_PRODUCT_FORM = {
   id: '',
@@ -238,17 +239,20 @@ export default function AdminPage() {
             </span>
           </div>
           <div style={{ marginTop: 10 }}>
-            <div className="lang-switcher" role="group" aria-label="Language Switcher">
+            <div className="lang-text-switch" role="group" aria-label="Language Switcher">
               <button
                 type="button"
-                className={`lang-btn ${lang === 'id' ? 'active' : ''}`}
+                className={`lang-text-btn ${lang === 'id' ? 'active' : ''}`}
                 onClick={() => setLang('id')}
               >
                 ID
               </button>
+              <span className="lang-text-sep" aria-hidden="true">
+                /
+              </span>
               <button
                 type="button"
-                className={`lang-btn ${lang === 'en' ? 'active' : ''}`}
+                className={`lang-text-btn ${lang === 'en' ? 'active' : ''}`}
                 onClick={() => setLang('en')}
               >
                 EN
@@ -769,13 +773,11 @@ export default function AdminPage() {
           }}
         >
           <div className="modal-content modal-wide">
-            <button
-              type="button"
-              className="close-modal"
+            <ZaraCloseButton
+              size={18}
+              className="close-modal-pos"
               onClick={() => setProductModalOpen(false)}
-            >
-              &times;
-            </button>
+            />
             <h2 className="modal-heading">
               {productForm.id
                 ? t.admin.modalEditTitle(productForm.name)
@@ -949,13 +951,11 @@ export default function AdminPage() {
           }}
         >
           <div className="modal-content modal-wide">
-            <button
-              type="button"
-              className="close-modal"
+            <ZaraCloseButton
+              size={18}
+              className="close-modal-pos"
               onClick={() => setSelectedOrderDetail(null)}
-            >
-              &times;
-            </button>
+            />
             <div>
               <p className="section-eyebrow">{t.admin.ordModalEyebrow}</p>
               <h2 className="modal-heading">{selectedOrderDetail.orderNumber}</h2>
