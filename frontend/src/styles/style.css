@@ -37,8 +37,9 @@
 .kainea-brand {
   font-family: 'Parisian', Georgia, serif !important;
   font-weight: 400;
-  letter-spacing: 0.08em;
-  font-size: 1.08em;
+  letter-spacing: 0.09em;
+  font-size: 1.16em;
+  -webkit-text-stroke: 0.22px currentColor;
 }
 
 html {
