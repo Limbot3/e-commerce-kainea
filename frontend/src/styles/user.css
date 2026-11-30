@@ -1,0 +1,362 @@
+/* ==========================================================================
+   KAINÈA Customer Account — Minimalist Zara Layout
+   ========================================================================== */
+
+.account-wrapper {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 32px;
+  min-height: 500px;
+  align-items: start;
+}
+
+.account-sidebar {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 24px 20px;
+}
+
+.account-user-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.account-avatar {
+  width: 38px;
+  height: 38px;
+  background: #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.account-user-card strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.account-user-card span {
+  font-size: 11px;
+  color: #777;
+}
+
+.account-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.account-tab-btn {
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.account-tab-btn:hover,
+.account-tab-btn.active {
+  background: #000;
+  color: #fff;
+}
+
+.account-tab-btn.logout-item {
+  color: #999;
+  margin-top: 12px;
+}
+
+.account-tab-btn.logout-item:hover {
+  background: #f5f5f5;
+  color: #000;
+}
+
+.account-main {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 32px;
+}
+
+.account-panel {
+  display: none;
+}
+
+.account-panel.active {
+  display: block;
+}
+
+.panel-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 26px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.panel-title {
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.panel-subtitle {
+  font-size: 13px;
+  color: #666;
+  margin: 6px 0 24px;
+}
+
+.order-card {
+  border: 1px solid #e8e8e8;
+  padding: 22px;
+  margin-bottom: 20px;
+  background: #fff;
+}
+
+.order-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.order-ref {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.order-date {
+  font-size: 12px;
+  color: #888;
+  margin-left: 8px;
+}
+
+.status-badges {
+  display: flex;
+  gap: 8px;
+}
+
+.status-pill {
+  padding: 4px 10px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border: 1px solid #ddd;
+  background: #f8f8f8;
+  color: #333;
+}
+
+.status-paid,
+.status-delivered {
+  border-color: #000;
+  background: #000;
+  color: #fff;
+}
+
+.status-failed,
+.status-cancelled,
+.status-refunded {
+  color: #999;
+  text-decoration: line-through;
+}
+
+.order-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.step-node {
+  font-size: 11px;
+  padding-top: 8px;
+  border-top: 2px solid #e5e5e5;
+  color: #999;
+}
+
+.step-node.done {
+  border-top-color: #000;
+  color: #000;
+}
+
+.order-items-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.order-preview-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f3f3;
+}
+
+.order-preview-item img {
+  width: 46px;
+  height: 60px;
+  object-fit: cover;
+}
+
+.order-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.order-btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-sm-dark {
+  padding: 8px 14px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #000;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.btn-sm-outline {
+  padding: 7px 13px;
+  background: #fff;
+  color: #000;
+  border: 1px solid #ccc;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.btn-sm-outline:hover {
+  border-color: #000;
+}
+
+.btn-sm-danger {
+  padding: 7px 13px;
+  background: #fff;
+  color: #666;
+  border: 1px solid #ddd;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.btn-sm-danger:hover {
+  color: #000;
+  border-color: #000;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13px;
+}
+
+.invoice-table th,
+.invoice-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  .account-wrapper {
+    grid-template-columns: 1fr;
+    margin: 26px auto 48px;
+    padding: 0 16px;
+    gap: 20px;
+  }
+  .account-sidebar {
+    padding: 18px 16px;
+  }
+  .account-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .account-menu li {
+    flex: 1 1 auto;
+  }
+  .account-tab-btn {
+    text-align: center;
+    padding: 10px 12px;
+    border: 1px solid #e5e5e5;
+  }
+  .account-tab-btn.logout-item {
+    margin-top: 0;
+  }
+  .account-main {
+    padding: 22px 16px;
+  }
+  .panel-heading-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .panel-title {
+    font-size: 19px;
+  }
+  .order-card {
+    padding: 16px;
+  }
+  .order-stepper {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .status-badges {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 540px) {
+  .order-preview-item {
+    flex-wrap: wrap;
+  }
+  .order-card-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .order-btn-group {
+    width: 100%;
+  }
+  .order-btn-group button {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .invoice-table {
+    min-width: 480px;
+  }
+}

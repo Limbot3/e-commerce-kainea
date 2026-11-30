@@ -1,0 +1,23 @@
+# Render Blueprint — Free Portfolio Deployment (Node.js API + Optional Static SPA)
+services:
+  - type: web
+    name: kainea-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_DRIVER
+        value: sqlite
+      - key: SQLITE_DB_PATH
+        value: /tmp/kainea.sqlite
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN_HOURS
+        value: "24"

@@ -1,0 +1,321 @@
+/* ==========================================================================
+   KAINÈA Product Detail Page — Minimalist Zara Layout
+   ========================================================================== */
+
+.pdp-wrapper {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 50px 72px;
+  background: #fff;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin-bottom: 32px;
+}
+
+.breadcrumb a:hover {
+  color: #000;
+}
+
+.pdp-loading {
+  text-align: center;
+  padding: 80px 20px;
+  color: #666;
+}
+
+.pdp-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.pdp-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pdp-main-image {
+  background: #f4f4f4;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.pdp-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pdp-thumbnails {
+  display: flex;
+  gap: 10px;
+}
+
+.pdp-thumb-btn {
+  width: 72px;
+  height: 92px;
+  padding: 0;
+  border: 1px solid transparent;
+  overflow: hidden;
+  cursor: pointer;
+  background: #f4f4f4;
+  opacity: 0.65;
+  transition: opacity 0.25s, border-color 0.25s;
+}
+
+.pdp-thumb-btn.active,
+.pdp-thumb-btn:hover {
+  border-color: #000;
+  opacity: 1;
+}
+
+.pdp-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pdp-details {
+  padding-top: 8px;
+}
+
+.pdp-origin-tag {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.pdp-title {
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.pdp-sku-stock {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 20px;
+}
+
+.stock-pill {
+  color: #000;
+}
+
+.stock-pill.out-stock {
+  color: #cc0000;
+}
+
+.pdp-price {
+  font-size: 20px;
+  font-weight: 400;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #eee;
+}
+
+.pdp-description {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.85;
+  margin-bottom: 26px;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.pdp-option-block {
+  margin-bottom: 22px;
+}
+
+.pdp-option-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.size-selector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.size-btn {
+  min-width: 48px;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.size-btn:hover,
+.size-btn.active {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ddd;
+}
+
+.qty-stepper button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.qty-stepper input {
+  width: 48px;
+  height: 36px;
+  border: none;
+  border-left: 1px solid #eee;
+  border-right: 1px solid #eee;
+  text-align: center;
+  font-size: 13px;
+}
+
+.pdp-cta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pdp-wishlist-btn {
+  width: 100%;
+  padding: 10px;
+  background: none;
+  border: none;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  color: #666;
+  margin-bottom: 24px;
+  text-align: left;
+  padding-left: 0;
+}
+
+.pdp-wishlist-btn:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+.provenance-box {
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+}
+
+.provenance-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  font-size: 12px;
+}
+
+.provenance-row span:first-child {
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.provenance-row strong {
+  font-weight: 400;
+  color: #000;
+  text-align: right;
+}
+
+.care-note-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #eee;
+  font-size: 12px;
+  color: #666;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.related-section {
+  margin-top: 80px;
+  padding-top: 60px;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+
+.related-section .products-grid {
+  margin-top: 36px;
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  .pdp-wrapper {
+    padding: 20px 16px 48px;
+  }
+  .breadcrumb {
+    margin-bottom: 20px;
+  }
+  .pdp-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .pdp-thumbnails {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .pdp-thumb-btn {
+    flex-shrink: 0;
+  }
+  .pdp-title {
+    font-size: 21px;
+  }
+  .pdp-sku-stock {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .pdp-description,
+  .care-note-box {
+    text-align: left;
+  }
+  .provenance-row {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .provenance-row strong {
+    text-align: left;
+  }
+  .related-section {
+    margin-top: 52px;
+    padding-top: 40px;
+  }
+}

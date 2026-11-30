@@ -1,0 +1,305 @@
+/* ==========================================================================
+   KAINÈA Shopping Cart — Minimalist Zara Layout
+   ========================================================================== */
+
+.cart-wrapper {
+  max-width: 1140px;
+  margin: 50px auto;
+  padding: 0 32px;
+  min-height: 460px;
+}
+
+.cart-page-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.cart-items-panel {
+  background: #fff;
+  padding: 28px;
+  border: 1px solid #eee;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cart-table th {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid #eee;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1.2px;
+  color: #888;
+}
+
+.cart-table td {
+  padding: 20px 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.cart-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cart-product-cell img {
+  width: 76px;
+  height: 98px;
+  object-fit: cover;
+}
+
+.cart-prod-title {
+  font-weight: 400;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cart-prod-meta {
+  font-size: 12px;
+  color: #888;
+}
+
+.cart-qty-box {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ddd;
+}
+
+.cart-qty-box button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: #fff;
+  cursor: pointer;
+}
+
+.cart-qty-box span {
+  min-width: 32px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.cart-remove-btn {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.cart-remove-btn:hover {
+  color: #000;
+}
+
+.cart-panel-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.text-link-muted {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: #666;
+  cursor: pointer;
+  text-decoration: underline;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.cart-summary-panel {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 28px;
+}
+
+.summary-panel-title {
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.voucher-box {
+  margin-bottom: 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.voucher-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.voucher-input-row input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.voucher-apply-btn {
+  padding: 10px 16px;
+  background: #000;
+  color: #fff;
+  border: none;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+}
+
+.voucher-hints {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #888;
+}
+
+.voucher-hints code {
+  background: #f2f2f2;
+  padding: 2px 6px;
+  cursor: pointer;
+  color: #000;
+}
+
+.applied-voucher-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: #f8f8f8;
+  border: 1px solid #ddd;
+  font-size: 12px;
+}
+
+.applied-voucher-pill button {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 11px;
+  text-decoration: underline;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.summary-line.discount {
+  color: #000;
+}
+
+.summary-line.grand {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #ddd;
+  font-size: 18px;
+  font-weight: 400;
+  color: #000;
+}
+
+.summary-note {
+  font-size: 11px;
+  color: #999;
+  margin: 14px 0 20px;
+}
+
+.empty-cart-box {
+  grid-column: 1 / -1;
+  background: #fff;
+  border: 1px solid #eee;
+  text-align: center;
+  padding: 72px 24px;
+}
+
+@media (max-width: 900px) {
+  .cart-wrapper {
+    margin: 28px auto 48px;
+    padding: 0 16px;
+  }
+  .cart-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .cart-items-panel,
+  .cart-summary-panel {
+    padding: 20px 16px;
+  }
+  .cart-table thead {
+    display: none;
+  }
+  .cart-table tr {
+    display: block;
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .cart-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: none;
+  }
+  .cart-table td[data-label]::before {
+    content: attr(data-label);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #888;
+    flex-shrink: 0;
+  }
+  .cart-table td:last-child {
+    justify-content: flex-end;
+    padding-top: 8px;
+  }
+  .cart-panel-footer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .applied-voucher-pill {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .voucher-input-row {
+    flex-direction: column;
+  }
+  .voucher-apply-btn {
+    width: 100%;
+    padding: 11px 16px;
+  }
+}

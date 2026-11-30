@@ -1,0 +1,33 @@
+{
+  "name": "kainea-ecommerce-backend",
+  "version": "2.0.0",
+  "description": "RESTful Backend API for KAINÈA Regional Heritage Textile E-Commerce Platform (Layered Architecture: Route-Controller-Service-Repository)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --watch --no-warnings server.js",
+    "test": "node --test --no-warnings tests/api.test.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "kainea",
+    "tenun",
+    "nodejs",
+    "express",
+    "mysql",
+    "rest-api",
+    "layered-architecture"
+  ],
+  "author": "Marianus William",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0",
+    "qrcode": "^1.5.4"
+  }
+}

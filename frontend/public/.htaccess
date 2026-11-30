@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Strip legacy .html URLs to clean SPA routes
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  RewriteRule ^cart\.html$ /cart [R=301,L]
+  RewriteRule ^payment\.html$ /checkout [R=301,L]
+  RewriteRule ^user\.html$ /account [R=301,L]
+  RewriteRule ^admin\.html$ /admin [R=301,L]
+
+  # Serve existing static assets directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA History API fallback
+  RewriteRule ^ index.html [L]
+</IfModule>

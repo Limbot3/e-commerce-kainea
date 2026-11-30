@@ -1,0 +1,24 @@
+{
+  "name": "kainea-ecommerce-frontend",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone React + Vite Single-Page Application (Clean URLs) for KAINÈA Regional Heritage Textile E-Commerce",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  },
+  "browserslist": [
+    "defaults"
+  ]
+}
