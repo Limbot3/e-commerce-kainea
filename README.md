@@ -2,7 +2,6 @@
 
 Platform web *e-commerce full-stack* yang dirancang untuk digitalisasi, kurasi, dan transaksi produk fesyen wastra daerah Indonesia (khususnya tenun ikat, songket, dan pahikung Nusa Tenggara Timur). Proyek ini dibangun dengan **arsitektur berlapis (*Layered Architecture*)**, skema basis data relasional ter-normalisasi (**3NF**), serta alur belanja *end-to-end* sesuai standar industri *e-commerce* modern.
 
-> Dokumentasi teknis mendalam mengenai urutan transaksi, keamanan, dan *deployment* tersedia pada [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
@@ -187,34 +186,6 @@ E-Commerece-KAINEA/
 └── README.md
 ```
 
----
-
-## Spesifikasi Endpoint REST API
-
-| Metode | Endpoint | Akses | Deskripsi |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/health` | Publik | Status kesehatan server & driver basis data aktif |
-| `GET` | `/api/categories` | Publik | Daftar pilar kategori beserta jumlah produk aktif |
-| `GET` | `/api/products` | Publik | Katalog produk aktif (`?category=&search=&sort=&featured=`) |
-| `GET` | `/api/products/:identifier` | Publik | Detail produk berdasarkan ID, `slug`, atau `sku` + produk serupa |
-| `POST` | `/api/vouchers/validate` | Publik | Validasi kode promo terhadap subtotal keranjang |
-| `POST` | `/api/auth/register` | Publik | Registrasi akun pelanggan baru |
-| `POST` | `/api/auth/login` | Publik | Autentikasi pengguna & penerbitan token JWT |
-| `GET` | `/api/auth/me` | Login | Mengambil profil & alamat tersimpan pengguna |
-| `PUT` | `/api/auth/me` | Login | Memperbarui profil & alamat pengiriman utama |
-| `POST` | `/api/orders/checkout` | Login | Membuat pesanan baru secara transaksional & memotong stok |
-| `GET` | `/api/orders/my-orders` | Login | Riwayat pesanan milik pengguna yang sedang aktif |
-| `POST` | `/api/orders/:id/pay` | Login | Konfirmasi pembayaran pesanan (`Pending` -> `Paid`) |
-| `POST` | `/api/orders/:id/confirm-delivery` | Login | Konfirmasi penerimaan barang (`Shipped` -> `Delivered`) |
-| `POST` | `/api/orders/:id/cancel` | Login | Membatalkan pesanan & mengembalikan kuota stok produk |
-| `GET` | `/api/admin/overview` | Admin | Metrik KPI pendapatan, pesanan terbaru, & peringatan stok tipis |
-| `GET` | `/api/products/all` | Admin | Daftar seluruh produk (termasuk `draft` & `archived`) |
-| `POST` | `/api/products` | Admin | Menambahkan produk baru ke katalog |
-| `PUT` | `/api/products/:id` | Admin | Memperbarui data, harga, status, atau stok produk |
-| `DELETE` | `/api/products/:id` | Admin | Menghapus produk dari katalog |
-| `GET` | `/api/orders` | Admin | Daftar seluruh pesanan pelanggan dengan filter status |
-| `PUT` | `/api/orders/:id/status` | Admin | Memperbarui status pembayaran atau pengiriman pesanan |
-| `GET` | `/api/admin/users` | Admin | Direktori pengguna beserta ringkasan total transaksi |
 
 ---
 
@@ -242,25 +213,12 @@ Buka peramban di **`http://localhost:3000`** — seluruh navigasi berjalan sebag
 
 | Peran | Email | Kata Sandi | Keterangan |
 | :--- | :--- | :--- | :--- |
-| **Administrator** | `admin@kainea.id` | `Admin123!` | Akses penuh ke Konsol Admin (`admin.html`) |
-| **Pelanggan** | `customer@kainea.id` | `Customer123!` | Dilengkapi alamat contoh & riwayat pesanan awal |
+| **Administrator** | `admin@kainea.id` | `******` | Akses penuh ke Konsol Admin (`admin.html`) |
+| **Pelanggan** | `customer@kainea.id` | `******` | Dilengkapi alamat contoh & riwayat pesanan awal |
 
 - **Kode Promo Aktif**:
   - `KAINEA10` — Diskon 10% (maksimal potongan Rp 250.000, minimum belanja Rp 1.000.000)
   - `NUSANTARA100` — Potongan langsung Rp 100.000 (minimum belanja Rp 1.500.000)
-
----
-
-## Panduan Hosting Portofolio (100% Gratis Tanpa Kartu di Vercel & cPanel Domain Pribadi)
-
-Proyek ini telah dikonfigurasi siap pakai untuk **dua skema hosting sekaligus**:
-1. **Hosting Cloud 100% Gratis Tanpa Kartu Kredit (Full-Stack di Vercel Hobby)**:
-   - Melalui [`vercel.json`](vercel.json) dan *Serverless Function* [`api/index.js`](api/index.js), **Frontend React SPA sekaligus Backend Express REST API + SQLite Auto-Seed** berjalan bersama dalam **satu proyek Vercel gratis** tanpa memerlukan Render atau kartu kredit.
-   - Cukup buka [vercel.com/new](https://vercel.com/new), *Import* repositori `Limbot3/e-commerce-kainea`, biarkan **Root Directory = `./`**, lalu klik **Deploy**.
-2. **Hosting cPanel dengan Domain Sendiri (`Phusion Passenger + SQLite/MySQL` atau `public_html`)**:
-   - Mendukung mode satu domain penuh via **Setup Node.js App** (`SERVE_FRONTEND_DIST=true`) maupun mode statis `public_html/.htaccess`.
-
-> Panduan teknis lengkap arsitektur tersedia di **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
 ---
 
